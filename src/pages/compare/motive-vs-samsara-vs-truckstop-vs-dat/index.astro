@@ -1,0 +1,159 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../../components/AffiliateCtaCard.astro";
+import { loadAffiliates } from "../../../lib/data";
+
+const affiliates = loadAffiliates();
+const v = affiliates.vendors;
+const canonicalPath = "/compare/motive-vs-samsara-vs-truckstop-vs-dat/";
+
+const faqs = [
+  {
+    q: "Should a small fleet choose Motive or Samsara for ELD and dashcams?",
+    a: "Both Motive and Samsara are FMCSA-registered ELDs with AI dashcams and automated IFTA reporting. Motive is widely favored by owner-operators and small-to-midsize trucking fleets for fast driver-app onboarding, while Samsara is often evaluated by larger multi-site fleets needing 200+ connected operations integrations.",
+  },
+  {
+    q: "How does Truckstop pricing compare to DAT One in 2026?",
+    a: "As verified on official vendor pricing pages on December 20, 2026, Truckstop carrier plans are $42/mo (Basic), $135/mo (Advanced), and $159/mo (Pro), while DAT One carrier plans start at $59/mo.",
+  },
+  {
+    q: "Do I need both an ELD and a load board?",
+    a: "Yes for most interstate for-hire carriers: an FMCSA-registered ELD (Motive or Samsara) handles HOS compliance and IFTA mileage logs, while a load board (Truckstop or DAT One) sources spot freight and broker credit checks.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+      { "@type": "ListItem", position: 2, name: "Motive vs. Samsara vs. Truckstop vs. DAT", item: "https://fleetcostindex.com/compare/motive-vs-samsara-vs-truckstop-vs-dat/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Motive vs. Samsara vs. Truckstop vs. DAT One — 2026 Fleet Stack Matrix"
+  description="Verified 2026 side-by-side comparison of Motive, Samsara, Truckstop ($42–$159/mo), and DAT One (from $59/mo) for commercial trucking compliance, ELD, and load sourcing."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Fleet Stack Comparison Matrix" }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">Flagship Comparison Matrix</span>
+        <span class="pill pill-slate">Verified {affiliates.lastVerifiedDate}</span>
+      </div>
+      <h1>Motive vs. Samsara vs. Truckstop vs. DAT One (2026)</h1>
+      <p class="lead">
+        An objective, primary-source comparison of the four core software pillars for U.S. interstate carriers: ELD/IFTA telematics (Motive &amp; Samsara) and freight load boards (Truckstop &amp; DAT One).
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <h2 class="section-title">Side-by-Side Fleet Stack Matrix</h2>
+        <p class="section-sub">All pricing and feature details verified directly on official vendor sites on December 20, 2026.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Primary Role</th>
+                <th>Verified Pricing (Dec 2026)</th>
+                <th>Core Strengths</th>
+                <th>Best Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Motive</strong></td>
+                <td>ELD, AI Dashcams &amp; IFTA</td>
+                <td>Custom quote per truck/mo</td>
+                <td>FMCSA &amp; Canada certified ELD, top-rated Driver App, AI trip assignment, CSA &amp; IFTA Hub</td>
+                <td>Owner-operators &amp; 2–500 truck fleets</td>
+              </tr>
+              <tr>
+                <td><strong>Samsara</strong></td>
+                <td>ELD &amp; Connected Operations</td>
+                <td>Custom quote per truck/mo</td>
+                <td>FMCSA-registered ELD, automatic GPS rulesets, AI annotations, 200+ turnkey integrations</td>
+                <td>Mid-market &amp; enterprise multi-asset fleets</td>
+              </tr>
+              <tr>
+                <td><strong>Truckstop</strong></td>
+                <td>Freight Load Board &amp; TMS</td>
+                <td><strong>$42/mo</strong> Basic • <strong>$135/mo</strong> Adv • <strong>$159/mo</strong> Pro</td>
+                <td>Broker factorability data, authority age filter, free Truckstop TMS, Book It Now (Adv/Pro)</td>
+                <td>Flatbed, reefer &amp; dry van carriers wanting transparent tiers</td>
+              </tr>
+              <tr>
+                <td><strong>DAT One</strong></td>
+                <td>Freight Load Board &amp; Rates</td>
+                <td><strong>Starting at $59/mo</strong></td>
+                <td>Industry's largest load network, live lane rates, broker credit scores, all-in-one mobile app</td>
+                <td>Spot-market carriers maximizing load volume &amp; lane data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Recommended 2-Tool Carrier Stacks by Fleet Stage</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">New Authority / Owner-Operator (1–3 Trucks)</h3>
+            <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">
+              Pair <strong>Motive ELD</strong> (automated IFTA &amp; HOS logs) with <strong>Truckstop Basic ($42/mo)</strong> or <strong>DAT One (from $59/mo)</strong> to keep fixed software CPM under $0.02/mi while screening broker credit.
+            </p>
+            <a href="/owner-operator-cost-per-mile-calculator/" style="font-weight:700;font-size:0.88rem;">Test impact in CPM Calculator &rarr;</a>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Scaling Fleet (10–100+ Trucks)</h3>
+            <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">
+              Run written 36-month quotes from both <strong>Motive</strong> and <strong>Samsara</strong> in our ELD TCO calculator, and equip dispatchers with <strong>Truckstop Pro ($159/mo)</strong> + <strong>DAT One</strong> for dual-board lane coverage.
+            </p>
+            <a href="/eld-dashcam-fleet-cost-calculator/" style="font-weight:700;font-size:0.88rem;">Compare 36-Month ELD TCO &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Official Vendor Pages &amp; Pricing</h2>
+        <div class="grid-2">
+          <AffiliateCtaCard vendor={v.motive} subId="compare-motive" />
+          <AffiliateCtaCard vendor={v.samsara} subId="compare-samsara" />
+          <AffiliateCtaCard vendor={v.truckstop} subId="compare-truckstop" />
+          <AffiliateCtaCard vendor={v.dat} subId="compare-dat" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Fleet Stack FAQs</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import "../styles/global.css";
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, canonicalPath, jsonLd = [] } = Astro.props;
+const siteOrigin = "https://fleetcostindex.com";
+const normalizedPath = canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+const fullTitle = title.includes("FleetCostIndex") ? title : `${title} | FleetCostIndex`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="FleetCostIndex" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <div class="ftc-bar">
+      Independent primary-source trucking compliance data by Cane Capital LLC. Some outbound partner links may earn a commission at no cost to you. <a href="/disclosure/">FTC Disclosure</a>.
+    </div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span>FleetCostIndex</span>
+          <span class="brand-badge">2026–2027 Data</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/ucr-fee-calculator/">UCR Fees</a>
+          <a href="/dot-mc-authority-startup-cost-calculator/">DOT/MC Startup</a>
+          <a href="/owner-operator-cost-per-mile-calculator/">CPM Calculator</a>
+          <a href="/eld-dashcam-fleet-cost-calculator/">ELD TCO</a>
+          <a href="/trucking-insurance-minimums-calculator/">Insurance</a>
+          <a href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/">Compare Stack</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>FleetCostIndex</h4>
+            <p style="margin:0 0 8px;">Ungated primary-source IFTA fuel tax, UCR fee, FMCSA authority, and commercial fleet cost calculators built for carriers, owner-operators, and dispatch teams.</p>
+            <p style="margin:0;font-size:0.78rem;">Operated by <strong>Cane Capital LLC</strong>. All statutory rates verified against official IFTA, Inc., UCR Plan, and FMCSA publications.</p>
+          </div>
+          <div>
+            <h4>Federal Calculators</h4>
+            <ul>
+              <li><a href="/ucr-fee-calculator/">2026–2027 UCR Fee Calculator</a></li>
+              <li><a href="/dot-mc-authority-startup-cost-calculator/">DOT / MC Startup Cost</a></li>
+              <li><a href="/eld-dashcam-fleet-cost-calculator/">ELD &amp; Dashcam Fleet TCO</a></li>
+              <li><a href="/owner-operator-cost-per-mile-calculator/">Owner-Operator CPM</a></li>
+              <li><a href="/trucking-insurance-minimums-calculator/">FMCSA Insurance Minimums</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Top State IFTA Calculators</h4>
+            <ul>
+              <li><a href="/texas-ifta-fuel-tax-calculator/">Texas IFTA ($0.2000/gal)</a></li>
+              <li><a href="/california-ifta-fuel-tax-calculator/">California IFTA ($0.9790/gal)</a></li>
+              <li><a href="/illinois-ifta-fuel-tax-calculator/">Illinois IFTA ($0.7380/gal)</a></li>
+              <li><a href="/pennsylvania-ifta-fuel-tax-calculator/">Pennsylvania IFTA ($0.7410/gal)</a></li>
+              <li><a href="/ohio-ifta-fuel-tax-calculator/">Ohio IFTA (4Q26 Holiday)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Directory &amp; Legal</h4>
+            <ul>
+              <li><a href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/">Fleet Stack Comparison</a></li>
+              <li><a href="/about/">About &amp; Methodology</a></li>
+              <li><a href="/disclosure/">Affiliate Disclosure</a></li>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms &amp; Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Cane Capital LLC. All rights reserved.</span>
+          <span>Data verified: December 20, 2026 • Informational estimates only; confirm filings with official agencies.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

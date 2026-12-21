@@ -1,0 +1,310 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AffiliateCtaCard from "../components/AffiliateCtaCard.astro";
+import { loadAllStates, loadAffiliates, loadUcrFees, loadFmcsaAuthority } from "../lib/data";
+
+const states = loadAllStates();
+const affiliates = loadAffiliates();
+const ucr = loadUcrFees();
+const fmcsa = loadFmcsaAuthority();
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "FleetCostIndex",
+  url: "https://fleetcostindex.com/",
+  description: "Primary-source commercial trucking compliance directory with ungated 2026–2027 IFTA fuel tax, UCR fee, FMCSA authority startup, ELD TCO, and owner-operator CPM calculators.",
+  publisher: {
+    "@type": "Organization",
+    name: "Cane Capital LLC",
+  },
+};
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "FleetCostIndex Trucking Compliance & Fuel Tax Suite",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  url: "https://fleetcostindex.com/",
+};
+---
+<BaseLayout
+  title="FleetCostIndex — 2026–2027 IFTA Fuel Tax, UCR & DOT Authority Cost Calculators"
+  description="Free, ungated commercial trucking compliance calculators backed by official 4Q 2026 IFTA, Inc. diesel rates, 2026–2027 UCR fee brackets, and FMCSA authority/insurance rules."
+  canonicalPath="/"
+  jsonLd={[websiteSchema, appSchema]}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-meta" style="margin-bottom:14px;">
+        <span class="pill pill-amber">Verified Dec 20, 2026</span>
+        <span class="pill pill-slate">4Q 2026 IFTA Matrix</span>
+        <span class="pill pill-slate">2026 &amp; 2027 UCR Brackets</span>
+        <span class="pill pill-slate">FMCSA 49 CFR Part 387</span>
+      </div>
+      <h1>Commercial Fleet, DOT/MC Authority &amp; IFTA Fuel Tax Cost Index</h1>
+      <p class="lead">
+        Instant, ungated trucking compliance calculators built from primary-source federal and state schedules. Estimate quarterly IFTA diesel net tax or credit, exact UCR fee brackets, DOT/MC startup capital, and owner-operator break-even cost per mile in seconds.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="#quick-calculators">Run Quick Calculators &darr;</a>
+        <a class="btn btn-outline" style="color:#fff;border-color:#475569;" href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/">Compare Fleet Tech Stack</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <!-- Quick Interactive Calculators -->
+      <section id="quick-calculators" class="section">
+        <h2 class="section-title">Instant Compliance Quick-Calculators</h2>
+        <p class="section-sub">Zero email gates. All rates pull directly from official 4Q 2026 IFTA, Inc., UCR Plan, and FMCSA filings.</p>
+
+        <div class="grid-3">
+          <!-- Quick IFTA -->
+          <div class="card">
+            <h3 style="margin:0 0 6px;">Quick IFTA Diesel Tax</h3>
+            <p style="margin:0 0 14px;font-size:0.84rem;color:var(--ink-muted);">4Q 2026 Special Diesel net tax owed or credit.</p>
+            <div class="field">
+              <label for="q-ifta-state">State</label>
+              <select id="q-ifta-state">
+                {states.map((s) => (
+                  <option value={s.dieselRate} data-slug={s.slug}>
+                    {s.name} ({s.code}) — ${s.dieselRate.toFixed(4)}/gal
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field">
+                <label for="q-ifta-miles">Miles in State</label>
+                <input id="q-ifta-miles" type="number" min="0" step="100" value="2600" />
+              </div>
+              <div class="field">
+                <label for="q-ifta-mpg">Fleet MPG</label>
+                <input id="q-ifta-mpg" type="number" min="1" max="20" step="0.1" value="6.5" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="q-ifta-gal">Tax-Paid Gallons Bought</label>
+              <input id="q-ifta-gal" type="number" min="0" step="10" value="300" />
+            </div>
+            <div class="result-panel" style="padding:14px;">
+              <div class="result-label" id="q-ifta-status">Estimated Net IFTA Tax</div>
+              <div class="result-big owed" id="q-ifta-out" style="font-size:1.6rem;margin:4px 0 8px;">$0.00</div>
+              <a id="q-ifta-link" href="/california-ifta-fuel-tax-calculator/" style="color:#fbbf24;font-size:0.82rem;font-weight:700;">Open Full State Calculator &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Quick UCR -->
+          <div class="card">
+            <h3 style="margin:0 0 6px;">Quick UCR Fee Lookup</h3>
+            <p style="margin:0 0 14px;font-size:0.84rem;color:var(--ink-muted);">Official 2027 (effective Oct 1, 2026) &amp; 2026 brackets.</p>
+            <div class="field">
+              <label for="q-ucr-year">Registration Year</label>
+              <select id="q-ucr-year">
+                <option value="2027" selected>2027 UCR Year (Due before Jan 1, 2027)</option>
+                <option value="2026">2026 UCR Year</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-ucr-type">Entity Type</label>
+              <select id="q-ucr-type">
+                <option value="carrier">Motor Carrier / Freight Forwarder</option>
+                <option value="broker">Broker / Leasing Company</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-ucr-fleet">Power Units (Commercial Vehicles)</label>
+              <input id="q-ucr-fleet" type="number" min="0" max="50000" value="4" />
+            </div>
+            <div class="result-panel" style="padding:14px;">
+              <div class="result-label" id="q-ucr-bracket">Bracket B2 (3–5 vehicles)</div>
+              <div class="result-big owed" id="q-ucr-out" style="font-size:1.6rem;margin:4px 0 8px;">$167.00</div>
+              <a href="/ucr-fee-calculator/" style="color:#fbbf24;font-size:0.82rem;font-weight:700;">Full UCR Bracket Table &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Quick DOT Startup -->
+          <div class="card">
+            <h3 style="margin:0 0 6px;">DOT / MC Startup Estimate</h3>
+            <p style="margin:0 0 14px;font-size:0.84rem;color:var(--ink-muted);">FMCSA $300 filing + BOC-3 + 2027 UCR + Insurance down.</p>
+            <div class="field">
+              <label for="q-dot-auth">Operating Authorities ($300 ea.)</label>
+              <input id="q-dot-auth" type="number" min="1" max="5" value="1" />
+            </div>
+            <div class="field">
+              <label for="q-dot-boc3">BOC-3 Blanket Filing ($)</label>
+              <input id="q-dot-boc3" type="number" min="0" step="5" value="35" />
+            </div>
+            <div class="field">
+              <label for="q-dot-ins">Insurance Down Payment ($)</label>
+              <input id="q-dot-ins" type="number" min="0" step="250" value="2500" />
+            </div>
+            <div class="result-panel" style="padding:14px;">
+              <div class="result-label">Estimated Upfront Cash (incl. $55 UCR)</div>
+              <div class="result-big owed" id="q-dot-out" style="font-size:1.6rem;margin:4px 0 8px;">$2,890.00</div>
+              <a href="/dot-mc-authority-startup-cost-calculator/" style="color:#fbbf24;font-size:0.82rem;font-weight:700;">Full Authority Cost Breakdown &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10-State IFTA Diesel Tax Rate Table -->
+      <section class="section">
+        <h2 class="section-title">Top 10 Freight States — Official 4Q 2026 IFTA Diesel Tax Rates</h2>
+        <p class="section-sub">
+          Source: <a href="https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026" target="_blank" rel="noopener noreferrer">IFTA, Inc. 4Q 2026 Tax Matrix</a> (updated Dec 17, 2026; verified Dec 20, 2026). Click any state for its interactive net tax/credit calculator, IRP notes, and filing portal.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>State</th>
+                <th class="num">4Q 2026 Diesel ($/gal)</th>
+                <th class="num">Gasoline ($/gal)</th>
+                <th>Special 4Q 2026 Notes</th>
+                <th>Calculator</th>
+              </tr>
+            </thead>
+            <tbody>
+              {states.map((s) => (
+                <tr>
+                  <td><strong>{s.name} ({s.code})</strong></td>
+                  <td class="num"><strong>${s.dieselRate.toFixed(4)}</strong></td>
+                  <td class="num">{s.gasolineRate !== null ? `$${s.gasolineRate.toFixed(4)}` : "N/A"}</td>
+                  <td style="font-size:0.84rem;color:var(--ink-muted);">
+                    {s.alternateDieselRate
+                      ? `Holiday split-rate: $${s.alternateDieselRate.rate.toFixed(4)}/gal (10/4/26–1/2/27)`
+                      : s.code === "CA"
+                        ? "Highest diesel rate in index; gasoline exempt"
+                        : s.code === "IN"
+                          ? "Propane-only $0.6300 surcharge; EV/H2 $0.08/mi"
+                          : "Standard single-line diesel rate"}
+                  </td>
+                  <td>
+                    <a href={`/${s.slug}-ifta-fuel-tax-calculator/`} style="font-weight:700;">Calculate {s.code} &rarr;</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Federal Calculators Directory -->
+      <section class="section">
+        <h2 class="section-title">Federal Authority, Insurance &amp; Fleet Cost Calculators</h2>
+        <p class="section-sub">Every calculator is backed by verified federal statutes and transparent cost formulas.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="margin:0 0 6px;"><a href="/ucr-fee-calculator/">2026–2027 UCR Fee Calculator</a></h3>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-muted);">Exact bracket lookup (B1–B6) for interstate carriers, forwarders, brokers, and leasing companies from <code>plan.ucr.gov</code>.</p>
+            <a href="/ucr-fee-calculator/" style="font-weight:700;font-size:0.88rem;">Calculate UCR Fee &rarr;</a>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px;"><a href="/dot-mc-authority-startup-cost-calculator/">DOT / MC Authority Startup Cost</a></h3>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-muted);">Model FMCSA $300 operating authority filing, $0 USDOT, BOC-3 process agent, UCR, IRP plates, ELD, and insurance down payment.</p>
+            <a href="/dot-mc-authority-startup-cost-calculator/" style="font-weight:700;font-size:0.88rem;">Estimate Startup Capital &rarr;</a>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px;"><a href="/eld-dashcam-fleet-cost-calculator/">ELD &amp; Dashcam Fleet TCO</a></h3>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-muted);">Compare 1-year and 3-year total cost of ownership across ELD hardware, AI dashcams, and monthly telematics subscriptions.</p>
+            <a href="/eld-dashcam-fleet-cost-calculator/" style="font-weight:700;font-size:0.88rem;">Model Fleet ELD TCO &rarr;</a>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px;"><a href="/owner-operator-cost-per-mile-calculator/">Owner-Operator Cost Per Mile</a></h3>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-muted);">Calculate exact fixed CPM, fuel CPM, maintenance CPM, and target load-board freight rate to protect profit margins.</p>
+            <a href="/owner-operator-cost-per-mile-calculator/" style="font-weight:700;font-size:0.88rem;">Calculate Break-Even CPM &rarr;</a>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px;"><a href="/trucking-insurance-minimums-calculator/">FMCSA Insurance Minimums</a></h3>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-muted);">Verify 49 CFR Part 387 BIPD liability ($300k–$5M), cargo filings, and $75k broker surety bond rules by operation type.</p>
+            <a href="/trucking-insurance-minimums-calculator/" style="font-weight:700;font-size:0.88rem;">Check Federal Minimums &rarr;</a>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px;"><a href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/">Fleet Compliance Stack Matrix</a></h3>
+            <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-muted);">Side-by-side comparison of Motive, Samsara, Truckstop ($42–$159/mo), and DAT One (from $59/mo) for carriers.</p>
+            <a href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/" style="font-weight:700;font-size:0.88rem;">View Comparison Matrix &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Partner Stack -->
+      <section class="section">
+        <h2 class="section-title">Verified Fleet Compliance &amp; Freight Partner Stack</h2>
+        <p class="section-sub">Automate IFTA mileage capture, find high-CPM freight, and verify commercial coverage.</p>
+        <div class="grid-3">
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId="home-motive" />
+          <AffiliateCtaCard vendor={affiliates.vendors.truckstop} subId="home-truckstop" />
+          <AffiliateCtaCard vendor={affiliates.vendors.hiscox} subId="home-hiscox" />
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script define:vars={{ ucrYears: ucr.years }}>
+    const fmt = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // Quick IFTA
+    const qState = document.getElementById("q-ifta-state");
+    const qMiles = document.getElementById("q-ifta-miles");
+    const qMpg = document.getElementById("q-ifta-mpg");
+    const qGal = document.getElementById("q-ifta-gal");
+    const qOut = document.getElementById("q-ifta-out");
+    const qStatus = document.getElementById("q-ifta-status");
+    const qLink = document.getElementById("q-ifta-link");
+
+    function updateQuickIfta() {
+      const rate = parseFloat(qState.value) || 0;
+      const slug = qState.options[qState.selectedIndex]?.dataset?.slug || "texas";
+      const miles = Math.max(0, parseFloat(qMiles.value) || 0);
+      const mpg = Math.max(0.1, parseFloat(qMpg.value) || 6.5);
+      const gal = Math.max(0, parseFloat(qGal.value) || 0);
+      const net = ((miles / mpg) - gal) * rate;
+      qOut.textContent = fmt(net);
+      qOut.className = "result-big " + (net < 0 ? "credit" : "owed");
+      qStatus.textContent = net < 0 ? "Estimated IFTA Tax Credit" : "Estimated Net IFTA Tax Owed";
+      qLink.href = "/" + slug + "-ifta-fuel-tax-calculator/";
+    }
+    [qState, qMiles, qMpg, qGal].forEach((el) => el?.addEventListener("input", updateQuickIfta));
+    updateQuickIfta();
+
+    // Quick UCR
+    const uYear = document.getElementById("q-ucr-year");
+    const uType = document.getElementById("q-ucr-type");
+    const uFleet = document.getElementById("q-ucr-fleet");
+    const uOut = document.getElementById("q-ucr-out");
+    const uBr = document.getElementById("q-ucr-bracket");
+
+    function updateQuickUcr() {
+      const y = ucrYears[uYear.value] || ucrYears["2027"];
+      if (uType.value === "broker") {
+        uBr.textContent = "Bracket B1 (Broker / Leasing)";
+        uOut.textContent = fmt(y.brokerLeasingFee);
+        return;
+      }
+      const v = Math.max(0, Math.floor(parseFloat(uFleet.value) || 0));
+      const b = y.brackets.find((x) => v >= x.minVehicles && (x.maxVehicles === null || v <= x.maxVehicles)) || y.brackets[y.brackets.length - 1];
+      uBr.textContent = `Bracket ${b.code} (${b.label})`;
+      uOut.textContent = fmt(b.carrierFee);
+    }
+    [uYear, uType, uFleet].forEach((el) => el?.addEventListener("input", updateQuickUcr));
+    updateQuickUcr();
+
+    // Quick DOT Startup
+    const dAuth = document.getElementById("q-dot-auth");
+    const dBoc = document.getElementById("q-dot-boc3");
+    const dIns = document.getElementById("q-dot-ins");
+    const dOut = document.getElementById("q-dot-out");
+
+    function updateQuickDot() {
+      const total = Math.max(1, Math.floor(parseFloat(dAuth.value) || 1)) * 300 + Math.max(0, parseFloat(dBoc.value) || 0) + 55 + Math.max(0, parseFloat(dIns.value) || 0);
+      dOut.textContent = fmt(total);
+    }
+    [dAuth, dBoc, dIns].forEach((el) => el?.addEventListener("input", updateQuickDot));
+    updateQuickDot();
+  </script>
+</BaseLayout>

@@ -1,0 +1,212 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
+import { loadFmcsaAuthority, loadUcrFees, loadAffiliates } from "../../lib/data";
+
+const fmcsa = loadFmcsaAuthority();
+const ucr = loadUcrFees();
+const affiliates = loadAffiliates();
+const canonicalPath = "/dot-mc-authority-startup-cost-calculator/";
+
+const faqs = [
+  {
+    q: "How much does FMCSA charge for a USDOT and MC number?",
+    a: "A USDOT number is $0 directly from FMCSA. Each individual Operating Authority (MC, FF, or MX number) costs a non-refundable $300 one-time filing fee.",
+  },
+  {
+    q: "What is a BOC-3 filing and how much does it cost?",
+    a: "A BOC-3 designates process agents in every state where you operate. FMCSA does not charge a fee, but for-hire carriers and brokers must file through an FMCSA-listed Blanket Company (typically $19–$50 one-time).",
+  },
+  {
+    q: "What is the biggest upfront cost to activate a new MC authority?",
+    a: "Commercial trucking insurance down payment (typically 15%–25% of an annual $10,000–$18,000+ new-authority policy) is by far the largest cash hurdle—FMCSA will not activate your MC number until your insurer files BMC-91/91X proof of coverage.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+      { "@type": "ListItem", position: 2, name: "DOT / MC Authority Startup Cost Calculator", item: "https://fleetcostindex.com/dot-mc-authority-startup-cost-calculator/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "DOT & MC Authority Startup Cost Calculator",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: "https://fleetcostindex.com/dot-mc-authority-startup-cost-calculator/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="DOT & MC Authority Startup Cost Calculator (2026–2027 FMCSA Fees)"
+  description="Estimate total upfront cash needed to launch a new interstate trucking authority: FMCSA $300 filing fee, BOC-3, 2027 UCR, IRP plates, ELD hardware, and insurance down payment."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "DOT / MC Authority Startup Cost Calculator" }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">FMCSA Filing: $300 / Authority</span>
+        <span class="pill pill-slate">USDOT Number: $0</span>
+        <span class="pill pill-slate">Verified {fmcsa.lastVerifiedDate}</span>
+      </div>
+      <h1>DOT &amp; MC Operating Authority Startup Cost Calculator</h1>
+      <p class="lead">
+        Calculate exact federal filing fees plus realistic working-capital line items required to move a new interstate motor carrier authority from pending to active.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <div class="grid-calc">
+          <div class="card">
+            <h2 style="margin:0 0 14px;font-size:1.15rem;">Authority &amp; Launch Line Items</h2>
+            <div class="field">
+              <label for="auth-count">Number of Operating Authorities ($300 each, non-refundable)</label>
+              <input id="auth-count" type="number" min="1" max="5" value="1" />
+              <span class="hint">1 = Motor Carrier of Property; 2 = Property Carrier + Property Broker ($600).</span>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="fleet-size">Initial Power Units (Sets 2027 UCR)</label>
+                <input id="fleet-size" type="number" min="1" max="500" value="1" />
+              </div>
+              <div class="field">
+                <label for="boc3-fee">BOC-3 Blanket Filing ($)</label>
+                <input id="boc3-fee" type="number" min="0" step="5" value="35" />
+                <span class="hint">FMCSA directory filers: $19–$50.</span>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="ins-down">Commercial Insurance Down Payment ($)</label>
+                <input id="ins-down" type="number" min="0" step="250" value="3000" />
+                <span class="hint">Typically 15%–25% of annual policy.</span>
+              </div>
+              <div class="field">
+                <label for="irp-est">IRP Apportioned Plates &amp; HVUT 2290 ($)</label>
+                <input id="irp-est" type="number" min="0" step="100" value="2050" />
+                <span class="hint">Includes ~$550 IRS Form 2290 + base-state IRP.</span>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="eld-upfront">ELD Hardware / Dashcam Upfront + Drug Consortium ($)</label>
+              <input id="eld-upfront" type="number" min="0" step="50" value="350" />
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-label">Total Estimated Startup Capital</div>
+            <div class="result-big owed" id="dot-total">$5,790.00</div>
+            <div class="result-rows">
+              <div class="result-row">
+                <span>FMCSA Operating Authority ($300 &times; count)</span>
+                <span id="dot-fmcsa">$300.00</span>
+              </div>
+              <div class="result-row">
+                <span>USDOT Number Registration</span>
+                <span>$0.00</span>
+              </div>
+              <div class="result-row">
+                <span>BOC-3 Process Agent Filing</span>
+                <span id="dot-boc3">$35.00</span>
+              </div>
+              <div class="result-row">
+                <span>2027 UCR Registration Fee (<span id="dot-ucr-br">B1</span>)</span>
+                <span id="dot-ucr">$55.00</span>
+              </div>
+              <div class="result-row">
+                <span>Insurance Down + IRP/2290 + ELD/Consortium</span>
+                <span id="dot-ops">$5,400.00</span>
+              </div>
+            </div>
+            <p style="margin:14px 0 0;font-size:0.78rem;color:#94a3b8;">
+              Mandatory federal fees alone (FMCSA + BOC-3 + UCR) start at $390 for a 1-truck carrier; insurance down payment &amp; IRP drive total launch cash.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.15rem;">Verified FMCSA Fee Citations</h2>
+          <ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);display:grid;gap:6px;">
+            <li><strong>Operating Authority Filing Fee ($300):</strong> <a href={fmcsa.sources.operatingAuthorityFee} target="_blank" rel="noopener noreferrer">FMCSA Official Operating Authority Fee FAQ</a> ($14 name change; $80 authority reinstatement).</li>
+            <li><strong>BOC-3 Designation of Process Agents:</strong> <a href={fmcsa.sources.processAgentsBoc3} target="_blank" rel="noopener noreferrer">FMCSA Blanket Companies Directory</a>.</li>
+            <li><strong>Insurance Proof of Filing (20-day / 60-day window):</strong> <a href={fmcsa.sources.insuranceRequirements} target="_blank" rel="noopener noreferrer">FMCSA Insurance Filing Requirements (49 CFR Part 387)</a>.</li>
+            <li><strong>2027 UCR Brackets:</strong> <a href={ucr.sourceUrl} target="_blank" rel="noopener noreferrer">plan.ucr.gov Fee Brackets</a>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Launch Your New Authority Faster</h2>
+        <div class="grid-3">
+          <AffiliateCtaCard vendor={affiliates.vendors.hiscox} subId="dot-startup-hiscox" />
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId="dot-startup-motive" />
+          <AffiliateCtaCard vendor={affiliates.vendors.dat} subId="dot-startup-dat" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">DOT &amp; MC Authority Startup FAQs</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script define:vars={{ brackets2027: ucr.years["2027"].brackets }}>
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const aEl = document.getElementById("auth-count");
+    const fEl = document.getElementById("fleet-size");
+    const bEl = document.getElementById("boc3-fee");
+    const iEl = document.getElementById("ins-down");
+    const rEl = document.getElementById("irp-est");
+    const eEl = document.getElementById("eld-upfront");
+
+    function recalc() {
+      const fmcsaFee = Math.max(1, Math.floor(parseFloat(aEl.value) || 1)) * 300;
+      const fleet = Math.max(0, Math.floor(parseFloat(fEl.value) || 1));
+      const br = brackets2027.find((b) => fleet >= b.minVehicles && (b.maxVehicles === null || fleet <= b.maxVehicles)) || brackets2027[brackets2027.length - 1];
+      const boc3 = Math.max(0, parseFloat(bEl.value) || 0);
+      const ops = Math.max(0, parseFloat(iEl.value) || 0) + Math.max(0, parseFloat(rEl.value) || 0) + Math.max(0, parseFloat(eEl.value) || 0);
+      const total = fmcsaFee + boc3 + br.carrierFee + ops;
+
+      document.getElementById("dot-total").textContent = fmt(total);
+      document.getElementById("dot-fmcsa").textContent = fmt(fmcsaFee);
+      document.getElementById("dot-boc3").textContent = fmt(boc3);
+      document.getElementById("dot-ucr-br").textContent = br.code;
+      document.getElementById("dot-ucr").textContent = fmt(br.carrierFee);
+      document.getElementById("dot-ops").textContent = fmt(ops);
+    }
+
+    [aEl, fEl, bEl, iEl, rEl, eEl].forEach((el) => el?.addEventListener("input", recalc));
+    recalc();
+  </script>
+</BaseLayout>

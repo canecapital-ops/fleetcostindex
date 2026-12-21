@@ -1,0 +1,42 @@
+---
+import type { AffiliateVendor } from "../lib/data";
+import { buildOutboundUrl } from "../lib/affiliates";
+
+export interface Props {
+  vendor: AffiliateVendor;
+  subId: string;
+  compact?: boolean;
+}
+
+const { vendor, subId, compact = false } = Astro.props;
+const href = buildOutboundUrl(vendor, subId);
+---
+<div class="cta-card">
+  <div>
+    <div class="cta-cat">{vendor.category}</div>
+    <h3>{vendor.name}</h3>
+    <p style="margin:0 0 10px;font-size:0.88rem;color:var(--ink-muted);">{vendor.tagline}</p>
+    <div class="cta-price">{vendor.pricingSummary}</div>
+    {!compact && (
+      <ul class="cta-list" style="margin-top:10px;">
+        {vendor.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+    )}
+  </div>
+  <div>
+    <a
+      class="btn btn-primary"
+      style="width:100%;"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      data-vendor={vendor.id}
+      data-subid={subId}
+    >
+      {vendor.ctaLabel} &rarr;
+    </a>
+    <div class="cta-foot" style="margin-top:6px;">
+      Official vendor site • <a href="/disclosure/">Partner disclosure</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,203 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
+import { loadFmcsaAuthority, loadAffiliates } from "../../lib/data";
+
+const fmcsa = loadFmcsaAuthority();
+const affiliates = loadAffiliates();
+const canonicalPath = "/trucking-insurance-minimums-calculator/";
+
+const faqs = [
+  {
+    q: "What is the federal FMCSA minimum liability insurance for general freight trucks?",
+    a: "Under 49 CFR 387.303, for-hire interstate motor carriers of non-hazardous property operating vehicles with GVWR of 10,001 lbs or more must maintain at least $750,000 in Bodily Injury & Property Damage (BIPD) liability insurance (BMC-91/91X).",
+  },
+  {
+    q: "When is $1,000,000 or $5,000,000 BIPD insurance required by FMCSA?",
+    a: "Carriers hauling oil and certain hazardous materials require at least $1,000,000 BIPD. Carriers hauling explosives, poison gas, or radioactive materials—and passenger carriers with 16+ seats—require $5,000,000 BIPD.",
+  },
+  {
+    q: "What is the FMCSA surety bond requirement for freight brokers?",
+    a: "Under 49 CFR 387.307, property brokers and freight forwarders must maintain a $75,000 surety bond (BMC-84) or trust fund agreement (BMC-85). Updated FMCSA broker financial responsibility enforcement rules took effect January 16, 2026.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+      { "@type": "ListItem", position: 2, name: "Trucking Insurance Minimums Calculator", item: "https://fleetcostindex.com/trucking-insurance-minimums-calculator/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FMCSA Trucking Insurance Minimums Calculator (49 CFR Part 387)",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: "https://fleetcostindex.com/trucking-insurance-minimums-calculator/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="FMCSA Trucking Insurance Minimums Calculator (49 CFR Part 387)"
+  description="Verify exact FMCSA minimum BIPD liability ($300k, $750k, $1M, $5M), household goods cargo filings, and $75k broker surety bond requirements."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "FMCSA Insurance Minimums Calculator" }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">49 CFR Part 387 Verified</span>
+        <span class="pill pill-slate">Source: fmcsa.dot.gov</span>
+        <span class="pill pill-slate">Verified {fmcsa.lastVerifiedDate}</span>
+      </div>
+      <h1>FMCSA Trucking Insurance Minimums Calculator</h1>
+      <p class="lead">
+        Select your operation type, vehicle weight class, and cargo classification to see exact federal BIPD liability minimums, required BMC filing forms, and contractual market standards.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <div class="grid-calc">
+          <div class="card">
+            <h2 style="margin:0 0 14px;font-size:1.15rem;">Select Operation &amp; Cargo Type</h2>
+            <div class="field">
+              <label for="ins-profile">FMCSA Entity / Cargo Classification</label>
+              <select id="ins-profile">
+                {fmcsa.insuranceMinimums.map((m) => (
+                  <option value={m.id} selected={m.id === "property-10001-plus"}>
+                    {m.entityType} — {m.vehicleType}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div class="callout callout-info" style="margin-bottom:0;" id="ins-market-note">
+              Federal floor is $750,000 BIPD, but most major brokers and shippers contractually require $1,000,000 auto liability + $100,000 cargo.
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-label" id="ins-primary-label">FMCSA Minimum BIPD Liability</div>
+            <div class="result-big owed" id="ins-primary-val">$750,000</div>
+            <div class="result-rows">
+              <div class="result-row">
+                <span>Federal Cargo Filing Minimum</span>
+                <span id="ins-cargo">$0</span>
+              </div>
+              <div class="result-row">
+                <span>Broker / Forwarder Surety Bond</span>
+                <span id="ins-bond">$0</span>
+              </div>
+              <div class="result-row">
+                <span>Required FMCSA Form(s)</span>
+                <span id="ins-forms" style="text-align:right;">BMC-91, BMC-91X, or BMC-82</span>
+              </div>
+              <div class="result-row">
+                <span>Federal Regulation</span>
+                <span id="ins-cfr">49 CFR 387.303</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Complete FMCSA Financial Responsibility Chart (49 CFR Part 387)</h2>
+        <p class="section-sub">Source: <a href={fmcsa.sources.insuranceRequirements} target="_blank" rel="noopener noreferrer">FMCSA Insurance Filing Requirements</a> (verified {fmcsa.lastVerifiedDate}).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entity &amp; Cargo Type</th>
+                <th>Vehicle Class</th>
+                <th class="num">BIPD Minimum</th>
+                <th class="num">Cargo / Bond</th>
+                <th>Required Forms</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fmcsa.insuranceMinimums.map((m) => (
+                <tr>
+                  <td><strong>{m.entityType}</strong></td>
+                  <td>{m.vehicleType}</td>
+                  <td class="num"><strong>{m.bipdMinimum > 0 ? `$${m.bipdMinimum.toLocaleString("en-US")}` : "$0"}</strong></td>
+                  <td class="num">
+                    {m.suretyBondMinimum > 0
+                      ? `$${m.suretyBondMinimum.toLocaleString("en-US")} Bond`
+                      : m.cargoMinimum > 0
+                        ? `$${m.cargoMinimum.toLocaleString("en-US")} Cargo`
+                        : "$0"}
+                  </td>
+                  <td style="font-size:0.84rem;">{m.forms}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Compare Commercial Coverage &amp; Safety Tools</h2>
+        <div class="grid-3">
+          <AffiliateCtaCard vendor={affiliates.vendors.hiscox} subId="ins-min-hiscox" />
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId="ins-min-motive" />
+          <AffiliateCtaCard vendor={affiliates.vendors.samsara} subId="ins-min-samsara" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">FMCSA Trucking Insurance FAQs</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script define:vars={{ minimums: fmcsa.insuranceMinimums }}>
+    const fmt = (n) => "$" + n.toLocaleString("en-US");
+    const sel = document.getElementById("ins-profile");
+
+    function updateIns() {
+      const m = minimums.find((x) => x.id === sel.value) || minimums[1];
+      if (m.suretyBondMinimum > 0 && m.bipdMinimum === 0) {
+        document.getElementById("ins-primary-label").textContent = "FMCSA Minimum Surety Bond / Trust";
+        document.getElementById("ins-primary-val").textContent = fmt(m.suretyBondMinimum);
+      } else {
+        document.getElementById("ins-primary-label").textContent = "FMCSA Minimum BIPD Liability";
+        document.getElementById("ins-primary-val").textContent = fmt(m.bipdMinimum);
+      }
+      document.getElementById("ins-cargo").textContent = fmt(m.cargoMinimum);
+      document.getElementById("ins-bond").textContent = fmt(m.suretyBondMinimum);
+      document.getElementById("ins-forms").textContent = m.forms;
+      document.getElementById("ins-cfr").textContent = m.cfr;
+      document.getElementById("ins-market-note").innerHTML = "<strong>Compliance &amp; Market Note:</strong> " + m.marketNote;
+    }
+
+    sel?.addEventListener("change", updateIns);
+    updateIns();
+  </script>
+</BaseLayout>

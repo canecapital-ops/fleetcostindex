@@ -1,0 +1,227 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
+import { loadAffiliates } from "../../lib/data";
+
+const affiliates = loadAffiliates();
+const canonicalPath = "/owner-operator-cost-per-mile-calculator/";
+
+const faqs = [
+  {
+    q: "How do I calculate my owner-operator cost per mile (CPM)?",
+    a: "Divide all monthly fixed costs (truck payment, insurance, ELD/load boards, permits/UCR/IRP reserves) by your total monthly miles (loaded + deadhead) to get Fixed CPM, then add Variable CPM (diesel price divided by MPG + maintenance + tires + driver pay).",
+  },
+  {
+    q: "Should I include deadhead miles in my CPM calculation?",
+    a: "Yes. Every empty mile burns diesel, wears tires, and consumes fixed monthly overhead. Always divide fixed expenses by total odometer miles, and price loads using total trip miles (loaded + deadhead).",
+  },
+  {
+    q: "How do I turn break-even CPM into a target freight rate?",
+    a: "Divide your break-even CPM by (1 minus your target profit margin). For example, a $1.85/mi break-even CPM with a 15% target profit margin requires $1.85 / 0.85 = $2.18/mi all-in.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+      { "@type": "ListItem", position: 2, name: "Owner-Operator Cost Per Mile Calculator", item: "https://fleetcostindex.com/owner-operator-cost-per-mile-calculator/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Owner-Operator Cost Per Mile & Break-Even Freight Rate Calculator",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: "https://fleetcostindex.com/owner-operator-cost-per-mile-calculator/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Owner-Operator Cost Per Mile (CPM) & Break-Even Freight Rate Calculator"
+  description="Calculate exact trucking fixed CPM, fuel CPM, variable CPM, monthly break-even revenue, and minimum load-board freight rate to hit your profit target."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Owner-Operator CPM Calculator" }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">Break-Even Rate Engine</span>
+        <span class="pill pill-slate">Fixed + Variable CPM</span>
+      </div>
+      <h1>Owner-Operator Cost Per Mile (CPM) Calculator</h1>
+      <p class="lead">
+        Know your exact break-even cost per mile before booking your next load. Separate fixed monthly overhead from fuel, maintenance, and driver pay.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <div class="grid-calc">
+          <div class="card">
+            <h2 style="margin:0 0 14px;font-size:1.15rem;">Monthly Fixed &amp; Per-Mile Operating Inputs</h2>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="cpm-miles">Total Monthly Miles (Loaded + Deadhead)</label>
+                <input id="cpm-miles" type="number" min="500" step="500" value="10000" />
+              </div>
+              <div class="field">
+                <label for="cpm-margin">Target Profit Margin (%)</label>
+                <input id="cpm-margin" type="number" min="0" max="60" step="1" value="15" />
+              </div>
+            </div>
+
+            <h3 style="margin:12px 0 8px;font-size:0.92rem;border-top:1px solid var(--border-light);padding-top:10px;">Fixed Monthly Overhead ($)</h3>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="cpm-truck">Truck &amp; Trailer Payment ($/mo)</label>
+                <input id="cpm-truck" type="number" min="0" step="100" value="2400" />
+              </div>
+              <div class="field">
+                <label for="cpm-ins">Commercial Insurance ($/mo)</label>
+                <input id="cpm-ins" type="number" min="0" step="50" value="1250" />
+              </div>
+              <div class="field">
+                <label for="cpm-tech">ELD + Load Boards ($/mo)</label>
+                <input id="cpm-tech" type="number" min="0" step="10" value="180" />
+              </div>
+              <div class="field">
+                <label for="cpm-permits">IRP / UCR / 2290 Reserve ($/mo)</label>
+                <input id="cpm-permits" type="number" min="0" step="25" value="250" />
+              </div>
+            </div>
+
+            <h3 style="margin:12px 0 8px;font-size:0.92rem;border-top:1px solid var(--border-light);padding-top:10px;">Variable Per-Mile Costs</h3>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="cpm-diesel">Avg. Diesel Price ($/gal)</label>
+                <input id="cpm-diesel" type="number" min="1" step="0.05" value="3.85" />
+              </div>
+              <div class="field">
+                <label for="cpm-mpg">Truck Fuel Economy (MPG)</label>
+                <input id="cpm-mpg" type="number" min="2" max="15" step="0.1" value="6.5" />
+              </div>
+              <div class="field">
+                <label for="cpm-maint">Maintenance &amp; Repair Reserve ($/mi)</label>
+                <input id="cpm-maint" type="number" min="0" step="0.01" value="0.18" />
+              </div>
+              <div class="field">
+                <label for="cpm-tires">Tires &amp; PM Reserve ($/mi)</label>
+                <input id="cpm-tires" type="number" min="0" step="0.01" value="0.05" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="cpm-driver">Driver Wage / Owner Draw ($/mi)</label>
+              <input id="cpm-driver" type="number" min="0" step="0.05" value="0.65" />
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-label">Break-Even Cost Per Mile</div>
+            <div class="result-big owed" id="out-cpm">$1.8803/mi</div>
+            <div class="result-rows">
+              <div class="result-row">
+                <span>Target Freight Rate (at Margin)</span>
+                <span id="out-target" style="color:#34d399;">$2.2121/mi</span>
+              </div>
+              <div class="result-row">
+                <span>Fixed Cost Per Mile</span>
+                <span id="out-fixed-cpm">$0.4080/mi</span>
+              </div>
+              <div class="result-row">
+                <span>Fuel Cost Per Mile</span>
+                <span id="out-fuel-cpm">$0.5923/mi</span>
+              </div>
+              <div class="result-row">
+                <span>Total Variable CPM</span>
+                <span id="out-var-cpm">$1.4723/mi</span>
+              </div>
+              <div class="result-row">
+                <span>Monthly Fixed Overhead</span>
+                <span id="out-fixed-mo">$4,080.00</span>
+              </div>
+              <div class="result-row">
+                <span>Monthly Break-Even Gross Revenue</span>
+                <span id="out-be-rev">$18,803.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Find Loads Above Your Break-Even Rate</h2>
+        <div class="grid-3">
+          <AffiliateCtaCard vendor={affiliates.vendors.truckstop} subId="cpm-truckstop" />
+          <AffiliateCtaCard vendor={affiliates.vendors.dat} subId="cpm-dat" />
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId="cpm-motive" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Cost Per Mile FAQs</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const ids = ["cpm-miles", "cpm-margin", "cpm-truck", "cpm-ins", "cpm-tech", "cpm-permits", "cpm-diesel", "cpm-mpg", "cpm-maint", "cpm-tires", "cpm-driver"];
+    const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+
+    function recalc() {
+      const miles = Math.max(1, parseFloat(els["cpm-miles"].value) || 10000);
+      const margin = Math.min(0.8, Math.max(0, (parseFloat(els["cpm-margin"].value) || 0) / 100));
+      const fixedMo =
+        Math.max(0, parseFloat(els["cpm-truck"].value) || 0) +
+        Math.max(0, parseFloat(els["cpm-ins"].value) || 0) +
+        Math.max(0, parseFloat(els["cpm-tech"].value) || 0) +
+        Math.max(0, parseFloat(els["cpm-permits"].value) || 0);
+      const fixedCpm = fixedMo / miles;
+      const fuelCpm = Math.max(0, parseFloat(els["cpm-diesel"].value) || 0) / Math.max(0.1, parseFloat(els["cpm-mpg"].value) || 6.5);
+      const varCpm =
+        fuelCpm +
+        Math.max(0, parseFloat(els["cpm-maint"].value) || 0) +
+        Math.max(0, parseFloat(els["cpm-tires"].value) || 0) +
+        Math.max(0, parseFloat(els["cpm-driver"].value) || 0);
+      const totalCpm = fixedCpm + varCpm;
+      const targetRate = totalCpm / (1 - margin);
+
+      document.getElementById("out-cpm").textContent = "$" + totalCpm.toFixed(4) + "/mi";
+      document.getElementById("out-target").textContent = "$" + targetRate.toFixed(4) + "/mi";
+      document.getElementById("out-fixed-cpm").textContent = "$" + fixedCpm.toFixed(4) + "/mi";
+      document.getElementById("out-fuel-cpm").textContent = "$" + fuelCpm.toFixed(4) + "/mi";
+      document.getElementById("out-var-cpm").textContent = "$" + varCpm.toFixed(4) + "/mi";
+      document.getElementById("out-fixed-mo").textContent = fmt(fixedMo);
+      document.getElementById("out-be-rev").textContent = fmt(totalCpm * miles);
+    }
+
+    Object.values(els).forEach((el) => el?.addEventListener("input", recalc));
+    recalc();
+  </script>
+</BaseLayout>

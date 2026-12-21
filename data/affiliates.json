@@ -1,0 +1,92 @@
+{
+  "lastVerifiedDate": "2026-12-20",
+  "ownerEntity": "Cane Capital LLC",
+  "subIdParamDefault": "subid",
+  "vendors": {
+    "motive": {
+      "id": "motive",
+      "name": "Motive",
+      "category": "ELD & Fleet Telematics",
+      "tagline": "FMCSA-registered ELD, AI Dashcams & Automated IFTA Fuel Tax Reporting",
+      "destinationUrl": "https://gomotive.com/products/eld-compliance/",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "pricingSummary": "Custom quote per vehicle/month (ELD + AI Dashcam bundles available)",
+      "highlights": [
+        "FMCSA & Transport Canada certified ELD hardware and Driver App",
+        "Automated IFTA mileage & fuel tax reporting by jurisdiction",
+        "AI trip assignment, HOS violation alerts & CSA score monitoring"
+      ],
+      "ctaLabel": "Request Motive ELD Pricing",
+      "officialSourceUrl": "https://gomotive.com/products/eld-compliance/"
+    },
+    "samsara": {
+      "id": "samsara",
+      "name": "Samsara",
+      "category": "ELD & Connected Operations",
+      "tagline": "FMCSA-Registered ELD & Enterprise Connected Operations Platform",
+      "destinationUrl": "https://www.samsara.com/products/telematics/eld-compliance",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "pricingSummary": "Custom quote per vehicle/month (annual multi-year contract typical)",
+      "highlights": [
+        "FMCSA-registered and third-party certified ELD with automatic GPS rulesets",
+        "200+ turnkey TMS, dispatch, and maintenance integrations",
+        "AI-powered yard-move & HOS annotations with dual-facing dashcams"
+      ],
+      "ctaLabel": "Explore Samsara ELD",
+      "officialSourceUrl": "https://www.samsara.com/products/telematics/eld-compliance"
+    },
+    "truckstop": {
+      "id": "truckstop",
+      "name": "Truckstop",
+      "category": "Load Board & Carrier Tools",
+      "tagline": "Verified Freight Load Board with Broker Factorability & Book It Now",
+      "destinationUrl": "https://truckstop.com/product/load-board/pricing/",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "pricingSummary": "Basic $42/mo • Advanced $135/mo • Pro $159/mo (verified Dec 2026)",
+      "highlights": [
+        "Transparent carrier tiers: Basic ($42/mo), Advanced ($135/mo), Pro ($159/mo)",
+        "Broker factorability data, authority age filters & free Truckstop TMS included",
+        "Advanced & Pro add Book It Now, Broker Ratings, and FuelDesk"
+      ],
+      "ctaLabel": "Compare Truckstop Plans",
+      "officialSourceUrl": "https://truckstop.com/product/load-board/pricing/"
+    },
+    "dat": {
+      "id": "dat",
+      "name": "DAT One",
+      "category": "Load Board & Freight Market Data",
+      "tagline": "Industry's Largest Load Board Network with Live Market Rates",
+      "destinationUrl": "https://www.dat.com/load-boards",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "pricingSummary": "Carrier plans starting at $59/mo (verified Dec 2026)",
+      "highlights": [
+        "Largest North American freight marketplace with credit scores & reviews",
+        "DAT One mobile app with fuel prices, truck stops, weigh stations & parking",
+        "Real-time truckload lane rates and factoring-eligible load indicators"
+      ],
+      "ctaLabel": "View DAT One Load Board",
+      "officialSourceUrl": "https://www.dat.com/load-boards"
+    },
+    "hiscox": {
+      "id": "hiscox",
+      "name": "Hiscox",
+      "category": "Commercial Business & Auto Insurance",
+      "tagline": "Small Business Commercial Auto, General Liability & Cargo Coverage",
+      "destinationUrl": "https://www.hiscox.com/small-business-insurance/commercial-auto-insurance",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "pricingSummary": "Online quote based on vehicle class, radius, and liability limits",
+      "highlights": [
+        "Commercial Auto, General Liability, Business Owner's Policy & Inland Marine",
+        "Tailored for small businesses, owner-operators, and commercial work vehicles",
+        "Fast online quote process and flexible monthly payment options"
+      ],
+      "ctaLabel": "Get a Hiscox Commercial Quote",
+      "officialSourceUrl": "https://www.hiscox.com/small-business-insurance/commercial-auto-insurance"
+    }
+  }
+}

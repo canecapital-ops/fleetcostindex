@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+---
+<BaseLayout
+  title="Terms of Use & Compliance Estimate Disclaimer"
+  description="Cane Capital LLC Terms of Use and regulatory compliance disclaimer for FleetCostIndex calculators."
+  canonicalPath="/terms/"
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Terms & Disclaimer" }]} />
+      <h1>Terms of Use &amp; Compliance Disclaimer</h1>
+      <p class="lead">Effective Date: December 20, 2026 • Cane Capital LLC.</p>
+    </div>
+  </section>
+  <main>
+    <div class="container">
+      <div class="card" style="max-width:820px;">
+        <h2 style="margin-top:0;">Informational Estimates Only — Not Legal, Tax, or Compliance Advice</h2>
+        <p>All calculators, statutory tables, and comparisons on FleetCostIndex are provided by <strong>Cane Capital LLC</strong> strictly for informational and planning purposes. They do not constitute legal, tax, accounting, insurance, or regulatory compliance advice.</p>
+        <h3>Verify Official Filings</h3>
+        <p>Fuel tax rates, split-rate holidays, UCR brackets, and FMCSA regulations change periodically. Before filing any quarterly IFTA return, paying UCR fees, binding commercial insurance, or submitting FMCSA registrations, always confirm current requirements directly with IFTA, Inc., your base-state Department of Revenue, the UCR Plan (<code>plan.ucr.gov</code>), or FMCSA (<code>fmcsa.dot.gov</code>).</p>
+        <h3>Limitation of Liability</h3>
+        <p style="margin-bottom:0;">FleetCostIndex is provided &ldquo;as is&rdquo; without warranties of any kind. Cane Capital LLC is not liable for penalties, interest, audit assessments, or business decisions resulting from reliance on estimates generated on this site.</p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+---
+<BaseLayout
+  title="FTC Affiliate & Partner Disclosure"
+  description="FleetCostIndex (Cane Capital LLC) FTC affiliate disclosure explaining how partner referrals support our free trucking compliance calculators."
+  canonicalPath="/disclosure/"
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "FTC Affiliate Disclosure" }]} />
+      <h1>FTC Affiliate &amp; Partner Disclosure</h1>
+      <p class="lead">Transparency on how FleetCostIndex stays 100% free and ungated for carriers and owner-operators.</p>
+    </div>
+  </section>
+  <main>
+    <div class="container">
+      <div class="card" style="max-width:820px;">
+        <h2 style="margin-top:0;">Material Connection Disclosure (16 CFR Part 255)</h2>
+        <p>FleetCostIndex is operated by <strong>Cane Capital LLC</strong>. To keep all IFTA, UCR, FMCSA, and cost-per-mile calculators completely free without login walls, some outbound links to commercial fleet software, load boards, and insurance providers (including Motive, Samsara, Truckstop, DAT One, and Hiscox) may be affiliate or referral links.</p>
+        <p>If you click a partner link and request a quote, sign up, or purchase a subscription, Cane Capital LLC may receive a referral commission at <strong>no additional cost to you</strong>.</p>
+        <h3>Editorial Independence</h3>
+        <p style="margin-bottom:0;">Compensation never alters statutory tax rates, federal UCR brackets, FMCSA minimums, or calculator formulas. Every statutory figure on FleetCostIndex is cited directly to official federal or state agency publications.</p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,276 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
+import { loadAllStates, loadAffiliates, type StateIftaData } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const states = loadAllStates();
+  return states.map((state) => ({
+    params: { state: state.slug },
+    props: { state, allStates: states },
+  }));
+}
+
+interface Props {
+  state: StateIftaData;
+  allStates: StateIftaData[];
+}
+
+const { state, allStates } = Astro.props;
+const affiliates = loadAffiliates();
+const canonicalPath = `/${state.slug}-ifta-fuel-tax-calculator/`;
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+    { "@type": "ListItem", position: 2, name: `${state.name} IFTA Fuel Tax Calculator`, item: `https://fleetcostindex.com${canonicalPath}` },
+  ],
+};
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: `${state.name} IFTA Fuel Tax Calculator (${state.quarter})`,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  url: `https://fleetcostindex.com${canonicalPath}`,
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: state.faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title={`${state.name} IFTA Fuel Tax Calculator (${state.quarter}: $${state.dieselRate.toFixed(4)}/gal)`}
+  description={`Calculate exact ${state.name} (${state.code}) quarterly IFTA diesel fuel tax owed or credit using the verified ${state.quarter} IFTA, Inc. rate ($${state.dieselRate.toFixed(4)}/gal), plus IRP and fuel permit rules.`}
+  canonicalPath={canonicalPath}
+  jsonLd={[breadcrumbSchema, appSchema, faqSchema]}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: `${state.name} IFTA Calculator` }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">{state.quarter} Verified: ${state.dieselRate.toFixed(4)}/gal Diesel</span>
+        <span class="pill pill-slate">IFTA Matrix Updated {state.iftaMatrixUpdated}</span>
+        <span class="pill pill-slate">Verified {state.lastVerifiedDate}</span>
+      </div>
+      <h1>{state.name} ({state.code}) IFTA Fuel Tax &amp; Trucking Compliance Calculator</h1>
+      <p class="lead">
+        Enter your {state.name} taxable miles, quarterly fleet MPG, and tax-paid diesel gallons purchased in {state.code} to calculate exact net IFTA tax owed or credit for {state.quarter}.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      {state.splitRateNote && (
+        <div class="callout callout-warn">
+          <strong>{state.name} {state.quarter} Rate Notice:</strong> {state.splitRateNote}
+        </div>
+      )}
+
+      <section class="section">
+        <div class="grid-calc">
+          <div class="card">
+            <h2 style="margin:0 0 14px;font-size:1.15rem;">{state.name} Diesel IFTA Inputs</h2>
+
+            {state.alternateDieselRate && (
+              <div class="field">
+                <label for="rate-mode">{state.name} 4Q 2026 Rate Period</label>
+                <select id="rate-mode">
+                  <option value={state.dieselRate}>Standard Rate (${state.dieselRate.toFixed(4)}/gal • Oct 1–3, 2026 / Post-Holiday)</option>
+                  <option value={state.alternateDieselRate.rate}>{state.alternateDieselRate.label}</option>
+                </select>
+                <span class="hint">Per IFTA Footnote #28, split miles and fuel receipts between pre-holiday and holiday dates.</span>
+              </div>
+            )}
+
+            <div class="field">
+              <label for="miles">Taxable Miles Driven in {state.name}</label>
+              <input id="miles" type="number" min="0" step="50" value="3250" />
+              <span class="hint">Total interstate + intrastate taxable miles logged in {state.code} for the quarter.</span>
+            </div>
+
+            <div class="field">
+              <label for="mpg">Quarterly Fleet Average MPG (Diesel)</label>
+              <input id="mpg" type="number" min="1" max="20" step="0.1" value="6.5" />
+              <span class="hint">Total fleet miles across all IFTA jurisdictions divided by total fleet gallons.</span>
+            </div>
+
+            <div class="field">
+              <label for="purchased">Tax-Paid Diesel Gallons Purchased in {state.name}</label>
+              <input id="purchased" type="number" min="0" step="10" value="380" />
+              <span class="hint">Gallons from {state.code} fuel receipts where state fuel tax was paid at the pump.</span>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>Verified {state.quarter} Special Diesel Rate</label>
+              <div style="font-size:1.05rem;font-weight:800;color:var(--ink);" class="num" id="active-rate-display">
+                ${state.dieselRate.toFixed(4)} / U.S. gallon {state.surchargeRate > 0 ? `+ $${state.surchargeRate.toFixed(4)} surcharge` : "(no separate diesel surcharge)"}
+              </div>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-label" id="res-status">Net {state.code} IFTA Tax Owed</div>
+            <div class="result-big owed" id="res-total">$0.00</div>
+            <div class="result-rows">
+              <div class="result-row">
+                <span>{state.code} Taxable Gallons Consumed</span>
+                <span id="res-taxable-gal">500.00 gal</span>
+              </div>
+              <div class="result-row">
+                <span>Tax-Paid Gallons Purchased in {state.code}</span>
+                <span id="res-purchased-gal">380.00 gal</span>
+              </div>
+              <div class="result-row">
+                <span>Net Taxable Gallons</span>
+                <span id="res-net-gal">120.00 gal</span>
+              </div>
+              <div class="result-row">
+                <span>Applied {state.code} Diesel Tax Rate</span>
+                <span id="res-rate">${state.dieselRate.toFixed(4)}/gal</span>
+              </div>
+              <div class="result-row">
+                <span>Effective Tax Cost per {state.code} Mile</span>
+                <span id="res-cpm">$0.0000/mi</span>
+              </div>
+            </div>
+            <p style="margin:14px 0 0;font-size:0.78rem;color:#94a3b8;">
+              Formula: ((Miles &divide; Fleet MPG) &minus; Tax-Paid Gallons) &times; Jurisdiction Rate. Negative result indicates a tax credit applied toward other IFTA jurisdictions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- State Compliance Details & Official Citations -->
+      <section class="section">
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="margin:0 0 10px;font-size:1.1rem;">{state.name} Freight Corridor &amp; Fuel Tax Context</h2>
+            <p style="margin:0 0 12px;font-size:0.92rem;color:var(--ink-muted);">{state.corridorHighlights}</p>
+            <h3 style="margin:14px 0 6px;font-size:0.95rem;">IRP Apportioned Plates</h3>
+            <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-muted);">{state.irpNote}</p>
+            <h3 style="margin:14px 0 6px;font-size:0.95rem;">Temporary Fuel Trip Permits</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">{state.fuelPermitNote}</p>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 10px;font-size:1.1rem;">Primary-Source Agency Citations</h2>
+            <ul style="margin:0 0 16px;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);display:grid;gap:8px;">
+              <li>
+                <strong>Official Tax Rate Schedule:</strong>{" "}
+                <a href={state.iftaSourceUrl} target="_blank" rel="noopener noreferrer">IFTA, Inc. {state.quarter} Tax Matrix</a> (updated {state.iftaMatrixUpdated})
+              </li>
+              <li>
+                <strong>State Filing Agency:</strong>{" "}
+                <a href={state.stateAgencyUrl} target="_blank" rel="noopener noreferrer">{state.stateAgencyName}</a>
+              </li>
+              <li>
+                <strong>Quarterly IFTA Due Dates:</strong> Q1 Apr 30 • Q2 Jul 31 • Q3 Oct 31 • Q4 Jan 31 (next business day if weekend/holiday).
+              </li>
+              <li>
+                <strong>Gasoline Rate ({state.quarter}):</strong> {state.gasolineRate !== null ? `$${state.gasolineRate.toFixed(4)}/gal` : "Not subject to IFTA in this jurisdiction"}
+              </li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-secondary" href="/ucr-fee-calculator/">Check 2027 UCR Fee</a>
+              <a class="btn btn-outline" href="/owner-operator-cost-per-mile-calculator/">Calculate Break-Even CPM</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conversion CTA Blocks -->
+      <section class="section">
+        <h2 class="section-title">Automate {state.name} IFTA Reporting &amp; Protect Fleet Margins</h2>
+        <p class="section-sub">Eliminate manual odometer spreadsheets and audit exposure with FMCSA-certified ELD reporting, verified freight, and commercial coverage.</p>
+        <div class="grid-3">
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId={`ifta-${state.code.toLowerCase()}-motive`} />
+          <AffiliateCtaCard vendor={affiliates.vendors.truckstop} subId={`ifta-${state.code.toLowerCase()}-truckstop`} />
+          <AffiliateCtaCard vendor={affiliates.vendors.hiscox} subId={`ifta-${state.code.toLowerCase()}-hiscox`} />
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section class="section">
+        <h2 class="section-title">{state.name} IFTA Fuel Tax FAQs</h2>
+        <div class="faq-list">
+          {state.faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Cross-links to all 10 states -->
+      <section class="section">
+        <h2 class="section-title">Other State IFTA Fuel Tax Calculators (4Q 2026)</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          {allStates.filter((s) => s.slug !== state.slug).map((s) => (
+            <a class="btn btn-outline" href={`/${s.slug}-ifta-fuel-tax-calculator/`}>
+              {s.name} (${s.dieselRate.toFixed(4)}/gal)
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script define:vars={{ baseDieselRate: state.dieselRate, surchargeRate: state.surchargeRate, stateCode: state.code }}>
+    const milesEl = document.getElementById("miles");
+    const mpgEl = document.getElementById("mpg");
+    const purchEl = document.getElementById("purchased");
+    const rateModeEl = document.getElementById("rate-mode");
+
+    const resStatus = document.getElementById("res-status");
+    const resTotal = document.getElementById("res-total");
+    const resTaxable = document.getElementById("res-taxable-gal");
+    const resPurch = document.getElementById("res-purchased-gal");
+    const resNet = document.getElementById("res-net-gal");
+    const resRate = document.getElementById("res-rate");
+    const resCpm = document.getElementById("res-cpm");
+    const activeRateDisplay = document.getElementById("active-rate-display");
+
+    const fmtMoney = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function recalc() {
+      const miles = Math.max(0, parseFloat(milesEl.value) || 0);
+      const mpg = Math.max(0.1, parseFloat(mpgEl.value) || 6.5);
+      const purchased = Math.max(0, parseFloat(purchEl.value) || 0);
+      const rate = rateModeEl ? (parseFloat(rateModeEl.value) || baseDieselRate) : baseDieselRate;
+
+      const taxableGal = miles / mpg;
+      const netGal = taxableGal - purchased;
+      const total = netGal * rate + taxableGal * surchargeRate;
+      const taxPerMile = rate / mpg;
+
+      resStatus.textContent = total < 0 ? `Estimated ${stateCode} IFTA Tax Credit` : `Net ${stateCode} IFTA Tax Owed`;
+      resTotal.textContent = fmtMoney(total);
+      resTotal.className = "result-big " + (total < 0 ? "credit" : "owed");
+      resTaxable.textContent = taxableGal.toFixed(2) + " gal";
+      resPurch.textContent = purchased.toFixed(2) + " gal";
+      resNet.textContent = (netGal >= 0 ? "" : "-") + Math.abs(netGal).toFixed(2) + " gal";
+      resRate.textContent = "$" + rate.toFixed(4) + "/gal";
+      resCpm.textContent = "$" + taxPerMile.toFixed(4) + "/mi";
+      if (activeRateDisplay) {
+        activeRateDisplay.textContent = "$" + rate.toFixed(4) + " / U.S. gallon";
+      }
+    }
+
+    [milesEl, mpgEl, purchEl, rateModeEl].forEach((el) => el?.addEventListener("input", recalc));
+    recalc();
+  </script>
+</BaseLayout>

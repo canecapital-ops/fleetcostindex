@@ -1,0 +1,229 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
+import { loadUcrFees, loadAffiliates } from "../../lib/data";
+
+const ucr = loadUcrFees();
+const affiliates = loadAffiliates();
+const canonicalPath = "/ucr-fee-calculator/";
+
+const faqs = [
+  {
+    q: "What are the official 2027 UCR fee brackets?",
+    a: "Per plan.ucr.gov (effective October 1, 2026 for the 2027 registration year): B1 (0–2 vehicles) $55, B2 (3–5) $167, B3 (6–20) $333, B4 (21–100) $1,163, B5 (101–1,000) $5,548, and B6 (1,001+) $54,165. Brokers and leasing companies pay $55.",
+  },
+  {
+    q: "When is the 2027 UCR registration deadline?",
+    a: "The 2027 UCR Registration Portal opened October 1, 2026. Interstate carriers, brokers, freight forwarders, and leasing companies must register and pay before January 1, 2027 to avoid state enforcement penalties.",
+  },
+  {
+    q: "How do I count vehicles for my UCR fee bracket?",
+    a: "Count only self-propelled commercial motor vehicles (power units — tractors, straight trucks, buses) operated in interstate commerce, typically matching your latest MCS-150 form. Trailers are not counted toward UCR brackets.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+      { "@type": "ListItem", position: 2, name: "UCR Fee Calculator", item: "https://fleetcostindex.com/ucr-fee-calculator/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "2026–2027 UCR Fee Calculator",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: "https://fleetcostindex.com/ucr-fee-calculator/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="2026 & 2027 UCR Fee Calculator — Official Unified Carrier Registration Brackets"
+  description="Look up your exact 2027 and 2026 Unified Carrier Registration (UCR) fee by fleet size or broker status using official plan.ucr.gov brackets."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "UCR Fee Calculator" }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">2027 Portal Open Oct 1, 2026</span>
+        <span class="pill pill-slate">Source: plan.ucr.gov</span>
+        <span class="pill pill-slate">Verified {ucr.lastVerifiedDate}</span>
+      </div>
+      <h1>2026 &amp; 2027 UCR Fee Calculator</h1>
+      <p class="lead">
+        Instant Unified Carrier Registration (UCR) fee bracket lookup for interstate motor carriers, freight forwarders, brokers, and leasing companies.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <div class="grid-calc">
+          <div class="card">
+            <h2 style="margin:0 0 14px;font-size:1.15rem;">Fleet &amp; Registration Details</h2>
+            <div class="field">
+              <label for="ucr-year">Registration Year</label>
+              <select id="ucr-year">
+                <option value="2027" selected>2027 Registration Year (Effective Oct 1, 2026 • Due before Jan 1, 2027)</option>
+                <option value="2026">2026 Registration Year</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ucr-entity">Entity Classification</label>
+              <select id="ucr-entity">
+                <option value="carrier">Motor Carrier / Private Interstate Carrier / Freight Forwarder</option>
+                <option value="broker">Property Broker / Commercial Leasing Company</option>
+              </select>
+            </div>
+            <div class="field" id="fleet-field">
+              <label for="ucr-vehicles">Number of Interstate Power Units (Commercial Vehicles)</label>
+              <input id="ucr-vehicles" type="number" min="0" max="100000" value="8" />
+              <span class="hint">Exclude trailers. Matches power units reported on your FMCSA MCS-150.</span>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-label" id="ucr-res-label">2027 Annual UCR Fee</div>
+            <div class="result-big owed" id="ucr-res-fee">$333.00</div>
+            <div class="result-rows">
+              <div class="result-row">
+                <span>Assigned Fee Bracket</span>
+                <span id="ucr-res-bracket">B3 (6–20 vehicles)</span>
+              </div>
+              <div class="result-row">
+                <span>Cost per Power Unit</span>
+                <span id="ucr-res-per-unit">$41.63</span>
+              </div>
+              <div class="result-row">
+                <span>2026 vs. 2027 Change</span>
+                <span id="ucr-res-diff">+$57.00 (+20.7%)</span>
+              </div>
+              <div class="result-row">
+                <span>Official Filing Portal</span>
+                <span><a href="https://plan.ucr.gov/fee-brackets/" target="_blank" rel="noopener noreferrer" style="color:#fbbf24;">plan.ucr.gov &rarr;</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Official 2026 vs. 2027 UCR Fee Schedule</h2>
+        <p class="section-sub">Source: <a href={ucr.sourceUrl} target="_blank" rel="noopener noreferrer">{ucr.sourceName}</a> (verified {ucr.lastVerifiedDate}).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bracket</th>
+                <th>Power Units Owned / Operated</th>
+                <th class="num">2026 Fee (Carrier)</th>
+                <th class="num">2027 Fee (Carrier)</th>
+                <th class="num">Broker / Leasing (2027)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ucr.years["2027"].brackets.map((b27, idx) => {
+                const b26 = ucr.years["2026"].brackets[idx];
+                return (
+                  <tr>
+                    <td><strong>{b27.code}</strong></td>
+                    <td>{b27.label}</td>
+                    <td class="num">${b26.carrierFee.toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
+                    <td class="num"><strong>${b27.carrierFee.toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong></td>
+                    <td class="num">{idx === 0 ? "$55.00" : "— (B1 only)"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Recommended Compliance &amp; Fleet Operations Stack</h2>
+        <div class="grid-3">
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId="ucr-motive" />
+          <AffiliateCtaCard vendor={affiliates.vendors.truckstop} subId="ucr-truckstop" />
+          <AffiliateCtaCard vendor={affiliates.vendors.hiscox} subId="ucr-hiscox" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">UCR Registration FAQs</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script define:vars={{ ucrYears: ucr.years }}>
+    const yEl = document.getElementById("ucr-year");
+    const eEl = document.getElementById("ucr-entity");
+    const vEl = document.getElementById("ucr-vehicles");
+    const labelEl = document.getElementById("ucr-res-label");
+    const feeEl = document.getElementById("ucr-res-fee");
+    const brEl = document.getElementById("ucr-res-bracket");
+    const perEl = document.getElementById("ucr-res-per-unit");
+    const diffEl = document.getElementById("ucr-res-diff");
+
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function updateUcr() {
+      const yearKey = yEl.value;
+      const yCur = ucrYears[yearKey];
+      const y26 = ucrYears["2026"];
+      const y27 = ucrYears["2027"];
+      const isBroker = eEl.value === "broker";
+      const v = Math.max(0, Math.floor(parseFloat(vEl.value) || 0));
+
+      labelEl.textContent = `${yearKey} Annual UCR Fee`;
+
+      if (isBroker) {
+        const fee = yCur.brokerLeasingFee;
+        feeEl.textContent = fmt(fee);
+        brEl.textContent = "B1 (Broker / Leasing)";
+        perEl.textContent = "Flat entity fee";
+        const delta = y27.brokerLeasingFee - y26.brokerLeasingFee;
+        diffEl.textContent = `+$${delta.toFixed(2)} (+${((delta / y26.brokerLeasingFee) * 100).toFixed(1)}%)`;
+        return;
+      }
+
+      const bCur = yCur.brackets.find((b) => v >= b.minVehicles && (b.maxVehicles === null || v <= b.maxVehicles)) || yCur.brackets[yCur.brackets.length - 1];
+      const b26 = y26.brackets.find((b) => b.code === bCur.code);
+      const b27 = y27.brackets.find((b) => b.code === bCur.code);
+      const delta = b27.carrierFee - b26.carrierFee;
+
+      feeEl.textContent = fmt(bCur.carrierFee);
+      brEl.textContent = `${bCur.code} (${bCur.label})`;
+      perEl.textContent = v > 0 ? fmt(bCur.carrierFee / v) : "N/A";
+      diffEl.textContent = `+$${delta.toLocaleString("en-US", { minimumFractionDigits: 2 })} (+${((delta / b26.carrierFee) * 100).toFixed(1)}%)`;
+    }
+
+    [yEl, eEl, vEl].forEach((el) => el?.addEventListener("input", updateUcr));
+    updateUcr();
+  </script>
+</BaseLayout>

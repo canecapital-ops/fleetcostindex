@@ -1,0 +1,215 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
+import { loadAffiliates } from "../../lib/data";
+
+const affiliates = loadAffiliates();
+const canonicalPath = "/eld-dashcam-fleet-cost-calculator/";
+
+const faqs = [
+  {
+    q: "Do Motive and Samsara publish fixed ELD list prices?",
+    a: "Both Motive and Samsara provide custom quote-based pricing per vehicle/month depending on fleet size, contract term (typically 12–36 months), and whether AI dashcams, asset trackers, or fuel-card integrations are bundled. Use this calculator with your actual vendor quotes to compare 1-year and 3-year TCO.",
+  },
+  {
+    q: "How can an ELD and AI dashcam lower fleet operating costs?",
+    a: "Automated GPS IFTA reporting eliminates hours of quarterly manual log reconciliation, HOS alerts reduce roadside out-of-service violations that hurt CSA scores, and dashcam video exoneration can reduce insurance claims and renewal premiums.",
+  },
+  {
+    q: "Are Motive and Samsara both FMCSA-registered ELDs?",
+    a: "Yes. Both Motive and Samsara offer FMCSA-registered Electronic Logging Devices compliant with the federal ELD mandate.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fleetcostindex.com/" },
+      { "@type": "ListItem", position: 2, name: "ELD & Dashcam Fleet Cost Calculator", item: "https://fleetcostindex.com/eld-dashcam-fleet-cost-calculator/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "ELD & AI Dashcam Fleet TCO Calculator (Motive vs. Samsara)",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: "https://fleetcostindex.com/eld-dashcam-fleet-cost-calculator/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="ELD & Dashcam Fleet Cost Calculator — Motive vs. Samsara TCO Estimator"
+  description="Model 1-year and 3-year ELD and AI dashcam total cost of ownership per truck and per mile. Plug in custom Motive and Samsara quotes side-by-side."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "ELD & Dashcam Fleet TCO Calculator" }]} />
+      <div class="hero-meta" style="margin-bottom:12px;">
+        <span class="pill pill-amber">Side-by-Side Quote Modeler</span>
+        <span class="pill pill-slate">Motive vs. Samsara</span>
+        <span class="pill pill-slate">Verified {affiliates.lastVerifiedDate}</span>
+      </div>
+      <h1>ELD &amp; AI Dashcam Fleet Cost Calculator</h1>
+      <p class="lead">
+        Compare 12-month and 36-month total cost of ownership (hardware + monthly telematics + AI dashcam subscriptions) across your fleet. Enter your custom Motive and Samsara quotes below.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="callout callout-info">
+        <strong>Quote-Based Pricing Note:</strong> Both Motive and Samsara issue custom per-vehicle quotes based on fleet size, hardware bundle, and term length. Default figures below are editable planning placeholders—replace them with your written quotes for exact TCO comparison.
+      </div>
+
+      <section class="section">
+        <div class="grid-calc">
+          <div class="card">
+            <h2 style="margin:0 0 14px;font-size:1.15rem;">Fleet &amp; Vendor Quote Inputs</h2>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="eld-trucks">Number of Trucks</label>
+                <input id="eld-trucks" type="number" min="1" max="5000" value="10" />
+              </div>
+              <div class="field">
+                <label for="eld-term">Contract Term (Months)</label>
+                <select id="eld-term">
+                  <option value="12">12 Months (1 Year)</option>
+                  <option value="24">24 Months (2 Years)</option>
+                  <option value="36" selected>36 Months (3 Years)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="eld-miles">Avg. Miles per Truck / Month (for CPM impact)</label>
+              <input id="eld-miles" type="number" min="500" step="500" value="9000" />
+            </div>
+
+            <h3 style="margin:16px 0 10px;font-size:0.95rem;border-top:1px solid var(--border-light);padding-top:12px;">Vendor A Quote (e.g., Motive)</h3>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="va-hw">Hardware Upfront / Truck ($)</label>
+                <input id="va-hw" type="number" min="0" step="25" value="150" />
+              </div>
+              <div class="field">
+                <label for="va-mo">Monthly Sub / Truck ($)</label>
+                <input id="va-mo" type="number" min="0" step="5" value="40" />
+              </div>
+            </div>
+
+            <h3 style="margin:12px 0 10px;font-size:0.95rem;border-top:1px solid var(--border-light);padding-top:12px;">Vendor B Quote (e.g., Samsara)</h3>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="vb-hw">Hardware Upfront / Truck ($)</label>
+                <input id="vb-hw" type="number" min="0" step="25" value="200" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="vb-mo">Monthly Sub / Truck ($)</label>
+                <input id="vb-mo" type="number" min="0" step="5" value="48" />
+              </div>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-label">Full-Term Fleet TCO Comparison</div>
+            <div class="result-big owed" id="eld-diff">$0.00</div>
+            <div style="font-size:0.84rem;color:#cbd5e1;margin-bottom:14px;" id="eld-winner">Vendor A saves $0.00 over term</div>
+            <div class="result-rows">
+              <div class="result-row">
+                <span>Vendor A Total Term Cost</span>
+                <span id="va-total">$0.00</span>
+              </div>
+              <div class="result-row">
+                <span>Vendor A Effective Cost / Mile</span>
+                <span id="va-cpm">$0.0000/mi</span>
+              </div>
+              <div class="result-row">
+                <span>Vendor B Total Term Cost</span>
+                <span id="vb-total">$0.00</span>
+              </div>
+              <div class="result-row">
+                <span>Vendor B Effective Cost / Mile</span>
+                <span id="vb-cpm">$0.0000/mi</span>
+              </div>
+              <div class="result-row">
+                <span>Monthly Fleet Cash Flow (A vs. B)</span>
+                <span id="eld-mo-cf">$0 vs. $0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Request Official Written Quotes</h2>
+        <div class="grid-2">
+          <AffiliateCtaCard vendor={affiliates.vendors.motive} subId="eld-tco-motive" />
+          <AffiliateCtaCard vendor={affiliates.vendors.samsara} subId="eld-tco-samsara" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">ELD &amp; Dashcam TCO FAQs</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const ids = ["eld-trucks", "eld-term", "eld-miles", "va-hw", "va-mo", "vb-hw", "vb-mo"];
+    const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+
+    function recalc() {
+      const trucks = Math.max(1, parseFloat(els["eld-trucks"].value) || 1);
+      const term = Math.max(1, parseFloat(els["eld-term"].value) || 36);
+      const milesMo = Math.max(1, parseFloat(els["eld-miles"].value) || 9000);
+      const totalMiles = trucks * milesMo * term;
+
+      const vaTotal = trucks * (Math.max(0, parseFloat(els["va-hw"].value) || 0) + Math.max(0, parseFloat(els["va-mo"].value) || 0) * term);
+      const vbTotal = trucks * (Math.max(0, parseFloat(els["vb-hw"].value) || 0) + Math.max(0, parseFloat(els["vb-mo"].value) || 0) * term);
+      const diff = Math.abs(vbTotal - vaTotal);
+
+      document.getElementById("eld-diff").textContent = fmt(diff);
+      document.getElementById("eld-winner").textContent =
+        vaTotal < vbTotal
+          ? `Vendor A (e.g., Motive) is lower by ${fmt(diff)} over ${term} months`
+          : vbTotal < vaTotal
+            ? `Vendor B (e.g., Samsara) is lower by ${fmt(diff)} over ${term} months`
+            : "Both vendor quotes are equal over the selected term";
+
+      document.getElementById("va-total").textContent = fmt(vaTotal);
+      document.getElementById("vb-total").textContent = fmt(vbTotal);
+      document.getElementById("va-cpm").textContent = "$" + (vaTotal / totalMiles).toFixed(4) + "/mi";
+      document.getElementById("vb-cpm").textContent = "$" + (vbTotal / totalMiles).toFixed(4) + "/mi";
+      document.getElementById("eld-mo-cf").textContent =
+        fmt(trucks * (parseFloat(els["va-mo"].value) || 0)) + " vs. " + fmt(trucks * (parseFloat(els["vb-mo"].value) || 0));
+    }
+
+    Object.values(els).forEach((el) => el?.addEventListener("input", recalc));
+    recalc();
+  </script>
+</BaseLayout>
