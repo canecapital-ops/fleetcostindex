@@ -1,0 +1,47 @@
+---
+// CFX Solutions freight factoring partner CTA (Cane Capital LLC partner account).
+// Live referral link approved Dec 21, 2026. No factoring rates or fees are stated; visitors request a custom quote from CFX.
+export interface Props { slot?: string }
+const { slot = "cfx-factoring" } = Astro.props;
+const CFX_URL = "https://crm.cfxfactor.com/carrier-intake?ref=IpUEZ2of";
+const hid = "cfx-h-" + slot;
+---
+<section class="section cfx-partner-section" aria-labelledby={hid}>
+  <div class="cfx-partner">
+    <div class="cfx-partner-copy">
+      <div class="cta-cat">Freight Factoring &middot; Partner</div>
+      <h2 id={hid} class="cfx-partner-title">Compare Freight Factoring for Cash Flow &mdash; CFX Solutions</h2>
+      <p class="cfx-partner-text">Brokers and shippers can take weeks to pay an invoice, while ELD subscriptions, quarterly IFTA fuel tax, and annual UCR fees come due on schedule. CFX Solutions is a freight factoring partner that helps US owner-operators and fleets turn unpaid freight invoices into faster working capital. Factoring rates and terms vary by carrier, so request a custom quote directly from CFX.</p>
+      <ul class="cta-list cfx-partner-list">
+        <li>Built for US trucking carriers and owner-operators</li>
+        <li>Helps bridge the gap between delivering a load and getting paid</li>
+        <li>Custom quote based on your carrier&rsquo;s operation</li>
+      </ul>
+    </div>
+    <div class="cfx-partner-action">
+      <a
+        class="btn btn-primary cfx-partner-btn"
+        href={CFX_URL}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        data-vendor="cfx-solutions"
+        data-cta-slot={slot}
+      >
+        Request a CFX Factoring Quote &rarr;
+      </a>
+      <div class="cta-foot cfx-partner-foot">
+        Affiliate link: Cane Capital LLC may earn a referral fee if you sign up with CFX Solutions, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.cfx-partner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,var(--p-accent-soft,#fff4ec) 0%,#fff 55%);border:1px solid color-mix(in srgb,var(--p-accent,#ea580c) 30%,var(--p-line,#e3e8ef));border-left:5px solid var(--p-accent,#ea580c);box-shadow:var(--p-shadow)}
+.cfx-partner-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0f172a);line-height:1.25}
+.cfx-partner-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--ink-muted,#475569)}
+.cfx-partner-list{margin-top:10px!important}
+.cfx-partner-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.cfx-partner-btn{width:100%}
+.cfx-partner-foot{line-height:1.45}
+@media (max-width:760px){.cfx-partner{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

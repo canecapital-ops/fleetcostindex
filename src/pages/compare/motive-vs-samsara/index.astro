@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AffiliateCtaCard from "../../../components/AffiliateCtaCard.astro";
 import { loadAffiliates } from "../../../lib/data";
 import NextSteps from '../../../components/NextSteps.astro';
+import CfxFactoringCard from "../../../components/CfxFactoringCard.astro";
 const affiliates = loadAffiliates();
 const v = affiliates.vendors;
 const canonicalPath = "/compare/motive-vs-samsara/";
@@ -58,6 +59,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEnti
       <div class="faq-list">{faqs.map((f) => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}</div>
     </section>
   </div>
+  <div class="container"><CfxFactoringCard slot="cfx-compare-motive-samsara" /></div>
   <div class="container"><NextSteps /></div>
   </main>
 

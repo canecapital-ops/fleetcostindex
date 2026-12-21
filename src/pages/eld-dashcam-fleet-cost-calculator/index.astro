@@ -4,6 +4,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadAffiliates } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
+import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
 
 const affiliates = loadAffiliates();
 const canonicalPath = "/eld-dashcam-fleet-cost-calculator/";
@@ -182,6 +183,7 @@ const jsonLd = [
         </div>
       </section>
     </div>
+    <div class="container"><CfxFactoringCard slot="cfx-eld-dashcam-fleet-cost-calculator" /></div>
     <div class="container"><NextSteps /></div>
   </main>
 

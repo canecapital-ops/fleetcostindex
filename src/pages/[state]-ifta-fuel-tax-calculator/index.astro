@@ -4,6 +4,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadAllStates, loadAffiliates, type StateIftaData } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
+import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
 
 export async function getStaticPaths() {
   const states = loadAllStates();
@@ -228,6 +229,7 @@ const faqSchema = {
         </div>
       </section>
     </div>
+    <div class="container"><CfxFactoringCard slot="cfx-state-ifta-fuel-tax-calculator" /></div>
     <div class="container"><NextSteps /></div>
   </main>
 
