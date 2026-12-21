@@ -16,6 +16,8 @@ export const GET: APIRoute = () => {
     "/disclosure/",
     "/privacy/",
     "/terms/",
+    "/data/", "/compare/motive-vs-samsara/", "/updates/",
+    "/embed/",
   ];
   const statePaths = states.map((s) => `/${s.slug}-ifta-fuel-tax-calculator/`);
   const allUrls = [...staticPaths, ...statePaths];

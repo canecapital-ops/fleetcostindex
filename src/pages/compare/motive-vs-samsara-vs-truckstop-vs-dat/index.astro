@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import AffiliateCtaCard from "../../../components/AffiliateCtaCard.astro";
 import { loadAffiliates } from "../../../lib/data";
+import NextSteps from '../../../components/NextSteps.astro';
 
 const affiliates = loadAffiliates();
 const v = affiliates.vendors;
@@ -155,5 +156,6 @@ const jsonLd = [
         </div>
       </section>
     </div>
+    <div class="container"><NextSteps /></div>
   </main>
 </BaseLayout>

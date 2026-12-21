@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AffiliateCtaCard from "../components/AffiliateCtaCard.astro";
 import { loadAllStates, loadAffiliates, loadUcrFees, loadFmcsaAuthority } from "../lib/data";
+import NextSteps from '../components/NextSteps.astro';
+import LatestUpdates from '../components/LatestUpdates.astro';
 
 const states = loadAllStates();
 const affiliates = loadAffiliates();
@@ -54,6 +56,8 @@ const appSchema = {
       </div>
     </div>
   </section>
+
+  <LatestUpdates />
 
   <main>
     <div class="container">
@@ -243,6 +247,7 @@ const appSchema = {
         </div>
       </section>
     </div>
+    <div class="container"><NextSteps /></div>
   </main>
 
   <script define:vars={{ ucrYears: ucr.years }}>

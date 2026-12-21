@@ -31,6 +31,8 @@ const href = buildOutboundUrl(vendor, subId);
       target="_blank"
       rel="noopener noreferrer sponsored"
       data-vendor={vendor.id}
+      data-partner={vendor.id}
+      data-cta-slot={compact ? "cta-card-compact" : "cta-card"}
       data-subid={subId}
     >
       {vendor.ctaLabel} &rarr;

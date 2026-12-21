@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "name": "FleetCostIndex",
+  "url": "https://fleetcostindex.com/",
+  "publisher": {
+    "name": "Cane Capital LLC"
+  },
+  "description": "Trucking compliance cost benchmarks (FMCSA, UCR, IFTA). Free, ungated, primary-source data with official source URLs and last-verified dates.",
+  "lastVerified": "2026-12-20",
+  "datasets": [
+    {
+      "name": "FleetCostIndex Trucking Compliance Cost Dataset",
+      "recordCount": 38,
+      "dateModified": "2026-12-20",
+      "landingPage": "https://fleetcostindex.com/data/",
+      "endpoints": [
+        {
+          "url": "https://fleetcostindex.com/data/fleet-cost-dataset.json",
+          "format": "application/json"
+        },
+        {
+          "url": "https://fleetcostindex.com/data/fleet-cost-dataset.csv",
+          "format": "text/csv"
+        }
+      ],
+      "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use."
+    }
+  ],
+  "calculators": [
+    "https://fleetcostindex.com/ucr-fee-calculator/",
+    "https://fleetcostindex.com/dot-mc-authority-startup-cost-calculator/",
+    "https://fleetcostindex.com/eld-dashcam-fleet-cost-calculator/",
+    "https://fleetcostindex.com/owner-operator-cost-per-mile-calculator/",
+    "https://fleetcostindex.com/trucking-insurance-minimums-calculator/",
+    "https://fleetcostindex.com/california-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/florida-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/georgia-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/illinois-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/indiana-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/north-carolina-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/ohio-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/pennsylvania-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/tennessee-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/"
+  ],
+  "comparisons": [
+    "https://fleetcostindex.com/compare/motive-vs-samsara-vs-truckstop-vs-dat/"
+  ],
+  "discovery": {
+    "sitemap": "https://fleetcostindex.com/sitemap.xml",
+    "robots": "https://fleetcostindex.com/robots.txt",
+    "llmsTxt": "https://fleetcostindex.com/llms.txt",
+    "llmsFullTxt": "https://fleetcostindex.com/llms-full.txt",
+    "dataCatalog": "https://fleetcostindex.com/data/index.json",
+    "agentManifest": "https://fleetcostindex.com/.well-known/agent-manifest.json",
+    "embeddableWidget": "https://fleetcostindex.com/embed/",
+    "manifest": "https://fleetcostindex.com/manifest.webmanifest"
+  },
+  "pages": {
+    "about": "https://fleetcostindex.com/about/",
+    "terms": "https://fleetcostindex.com/terms/",
+    "privacy": "https://fleetcostindex.com/privacy/",
+    "disclosure": "https://fleetcostindex.com/disclosure/"
+  },
+  "usage": "Quote and cite with attribution to FleetCostIndex and a link. See https://fleetcostindex.com/terms/ for terms, including restrictions on commercial cloning and bulk scraping.",
+  "contact": "https://fleetcostindex.com/about/"
+}

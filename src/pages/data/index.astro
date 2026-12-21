@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import dataset from '../../../public/data/fleet-cost-dataset.json';
+const rows = (dataset.records as any[]).filter((r) => true);
+const fmt = (v: any) => (v === undefined || v === null || v === '' ? '—' : typeof v === 'number' ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: v % 1 ? 2 : 0 }).format(v) : String(v));
+const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name": "FleetCostIndex Trucking Compliance Cost Dataset", "description": "FMCSA operating authority fees and insurance minimums, UCR fee brackets for 2026 and 2027, and 4Q 2026 IFTA fuel tax rates for 10 states, with official source URLs and last-verified dates.", "url": "https://fleetcostindex.com/data/", "creator": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC", "url": "https://fleetcostindex.com/"}, "license": "https://fleetcostindex.com/terms/", "usageInfo": "https://fleetcostindex.com/terms/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "keywords": ["UCR fees", "IFTA fuel tax rates", "FMCSA fees", "trucking insurance minimums"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://fleetcostindex.com/data/fleet-cost-dataset.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://fleetcostindex.com/data/fleet-cost-dataset.csv"}]};
+---
+<BaseLayout title="Trucking Compliance Cost Dataset (JSON & CSV) | FleetCostIndex" description="Download the FleetCostIndex open dataset: FMCSA authority fees and insurance minimums, UCR fee brackets and state IFTA fuel tax rates, with official source URLs and last-verified dates. Free JSON and CSV from Cane Capital LLC." canonicalPath="/data/" jsonLd={[datasetLd]}>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Open Data · Primary-Source Dataset</div>
+      <h1>FleetCostIndex Open Dataset</h1>
+      <p class="lead">Machine-readable FMCSA authority fees and insurance minimums, UCR fee brackets and state IFTA fuel tax rates. Every record carries its official source URL and the date it was last verified. Free to download as JSON or CSV and free to cite with attribution.</p>
+    </div>
+  </section>
+  <main>
+    <div class="container">
+  <div class="od-meta">
+    <div><span>Records</span><b>38</b></div>
+    <div><span>Last verified</span><b>December 20, 2026</b></div>
+    <div><span>Publisher</span><b>Cane Capital LLC</b></div>
+    <div><span>Formats</span><b>JSON · CSV</b></div>
+  </div>
+
+  <h2 id="downloads">Download the dataset</h2>
+  <div class="od-dl">
+    <div class="od-card">
+      <span class="od-fmt">JSON</span>
+      <h3>fleet-cost-dataset.json</h3>
+      <p>Full dataset with metadata, methodology, license note and nested source lists. Best for apps, notebooks and AI tools.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/fleet-cost-dataset.json" download>Download JSON</a><a class="od-btn alt" href="/data/fleet-cost-dataset.json">View in browser</a></div>
+    </div>
+    <div class="od-card">
+      <span class="od-fmt">CSV</span>
+      <h3>fleet-cost-dataset.csv</h3>
+      <p>Flat table with one row per record and source URLs in a single column. Opens in Excel, Google Sheets or any data tool.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/fleet-cost-dataset.csv" download>Download CSV</a><a class="od-btn alt" href="/data/fleet-cost-dataset.csv">View in browser</a></div>
+    </div>
+  </div>
+
+  <h2 id="preview">Dataset preview</h2>
+  <p class="small">Download the files above for every field, note and source list.</p>
+  <div class="od-table-wrap">
+    <table class="od-table">
+      <thead><tr><th scope="col">Type</th><th scope="col">State</th><th scope="col">Year</th><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Diesel $/gal</th><th scope="col">Gasoline $/gal</th><th scope="col">BIPD minimum</th><th scope="col">Last verified</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (<tr><td>{r.recordType ?? ""}</td><td>{r.state ?? ""}</td><td>{r.year ?? ""}</td><td>{r.item ?? ""}</td><td>{r.value ?? ""}</td><td>{r.dieselRateUsdPerGal ?? ""}</td><td>{r.gasolineRateUsdPerGal ?? ""}</td><td>{fmt(r.bipdMinimumUsd)}</td><td>{r.lastVerifiedDate ?? ""}</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="methodology">Methodology &amp; verification</h2>
+  <p>Each row is taken from the FleetCostIndex data files: FMCSA fee and insurance-minimum records, UCR Plan fee brackets by registration year, and IFTA, Inc. quarterly tax-matrix rates by state. Market notes describe typical broker contract requirements and are not federal minimums.</p>
+  <ul>
+    <li><strong>Primary sources only:</strong> figures are compiled from official government, agency or vendor pricing pages, listed below.</li>
+    <li><strong>Verification date:</strong> every record shows <code>lastVerifiedDate</code>; this release was last verified December 20, 2026. Rates change, so confirm with the cited source before relying on a figure.</li>
+    <li><strong>Update cadence:</strong> the dataset is regenerated from the same verified data files that power the FleetCostIndex calculators whenever those figures are re-verified.</li>
+    <li><strong>Corrections:</strong> see <a href="/about/">About &amp; Methodology</a> and our <a href="/terms/">Terms of Use</a>.</li>
+  </ul>
+
+  <h2 id="license">License &amp; citation</h2>
+  <p>Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.</p>
+  <p>Suggested citation: <em>FleetCostIndex (2026). FleetCostIndex Trucking Compliance Cost Dataset. Cane Capital LLC. https://fleetcostindex.com/data/</em></p>
+
+  <h2 id="sources">Primary sources cited in this dataset</h2>
+  <ul class="od-src">
+        <li><a href="https://cdtfa.ca.gov/formspubs/pub50/introduction.htm" target="_blank" rel="noopener">California Department of Tax and Fee Administration (CDTFA)</a></li>
+        <li><a href="https://www.flhsmv.gov/driver-licenses-id-cards/commercial-motor-vehicle-drivers/international-fuel-tax-agreement/" target="_blank" rel="noopener">Florida Department of Highway Safety and Motor Vehicles (FLHSMV)</a></li>
+        <li><a href="https://dor.georgia.gov/taxes/international-fuel-tax-agreement" target="_blank" rel="noopener">Georgia Department of Revenue (DOR)</a></li>
+        <li><a href="https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026" target="_blank" rel="noopener">IFTA, Inc. tax matrix 4Q 2026</a></li>
+        <li><a href="https://tax.illinois.gov/research/news/fy-2027-16-motor-fuel-use-tax.html" target="_blank" rel="noopener">Illinois Department of Revenue (IDOR)</a></li>
+        <li><a href="https://www.in.gov/dor/motor-carrier-services/fuel-tax/new-ifta-account-registration-checklist/" target="_blank" rel="noopener">Indiana Department of Revenue — Motor Carrier Services</a></li>
+        <li><a href="https://www.fmcsa.dot.gov/registration/insurance-filing-requirements" target="_blank" rel="noopener">insuranceRequirements</a></li>
+        <li><a href="https://www.ncdor.gov/iftaintrastate-e-file" target="_blank" rel="noopener">North Carolina Department of Revenue (NCDOR)</a></li>
+        <li><a href="https://tax.ohio.gov/business/international-fuel-tax-agreement" target="_blank" rel="noopener">Ohio Department of Taxation</a></li>
+        <li><a href="https://www.fmcsa.dot.gov/faq/what-cost-obtaining-operating-authority-mcffmx-number" target="_blank" rel="noopener">operatingAuthorityFee</a></li>
+        <li><a href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/motor-and-alternative-fuel-taxes/motor-carriers-road-tax" target="_blank" rel="noopener">Pennsylvania Department of Revenue</a></li>
+        <li><a href="https://www.fmcsa.dot.gov/registration/process-agents" target="_blank" rel="noopener">processAgentsBoc3</a></li>
+        <li><a href="https://www.tn.gov/revenue/motor-carrier/international-fuel-tax-agreement.html" target="_blank" rel="noopener">Tennessee Department of Revenue</a></li>
+        <li><a href="https://comptroller.texas.gov/taxes/fuels/ifta.php" target="_blank" rel="noopener">Texas Comptroller of Public Accounts</a></li>
+        <li><a href="https://plan.ucr.gov/fee-brackets/" target="_blank" rel="noopener">Unified Carrier Registration (UCR) Plan — Official Fee Brackets</a></li>
+  </ul>
+
+  <h2 id="embed">Want the calculator on your site?</h2>
+  <p>The FleetCostIndex mini-calculator is free to embed. Get the copy-paste iframe code on the <a href="/embed/">embed page</a>.</p>
+    </div>
+  </main>
+<style is:global>
+.od-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.od-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
+.od-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--p-accent)}
+.od-fmt{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;background:var(--p-accent-soft);color:var(--p-accent-ink,var(--p-accent))}
+.od-card h3{margin:0;font-size:1.1rem}
+.od-card p{margin:0;color:var(--p-muted);font-size:.9rem;line-height:1.5}
+.od-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.od-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none!important;background:var(--p-cta);color:var(--p-on-cta,#fff)!important;border:1px solid transparent}
+.od-btn.alt{background:#fff;color:var(--p-ink)!important;border-color:var(--p-line2,#cbd5e1)}
+.od-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.od-meta div{padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border:1px solid rgba(255,255,255,.08)}
+.od-meta span{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
+.od-meta b{color:#fff;font-family:var(--p-display);font-size:1.05rem}
+.od-table-wrap{overflow-x:auto;border-radius:var(--p-radius,14px);border:1px solid var(--p-line,#e3e8ef);background:#fff;box-shadow:var(--p-shadow)}
+.od-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.od-table th{background:var(--p-hero1);color:#e6edf6;text-align:left;padding:11px 12px;font-weight:700;white-space:nowrap}
+.od-table td{padding:10px 12px;border-top:1px solid var(--p-line,#e3e8ef);vertical-align:top}
+.od-table tr:nth-child(even) td{background:#f8fafc}
+.od-src{columns:2;column-gap:28px;padding-left:18px;font-size:.88rem}
+.od-src li{break-inside:avoid;margin:0 0 6px}
+.od-embed{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.od-code{position:relative;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border-radius:12px;padding:16px 16px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;border:1px solid rgba(255,255,255,.08)}
+.od-copy{margin-top:10px;cursor:pointer}
+@media (max-width:860px){.od-dl,.od-embed{grid-template-columns:1fr}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
+</style>
+</BaseLayout>

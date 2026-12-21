@@ -1,0 +1,133 @@
+---
+import '../../styles/global.css';
+import '../../styles/design-v2.css';
+import ucr from '../../../data/federal/ucr-fees.json';
+const payload = ucr;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FleetCostIndex Embeddable UCR Fee Calculator</title>
+  <meta name="description" content="Free embeddable FleetCostIndex mini-calculator for 2026 and 2027 UCR registration fees by fleet size, plus copy-paste iframe embed code." />
+  <meta name="robots" content="noindex,follow" />
+  <link rel="canonical" href="https://fleetcostindex.com/ucr-fee-calculator/" />
+  <style is:global>
+    html,body{margin:0}
+    .cc-embed{font-family:var(--p-font);color:var(--p-ink);max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--p-line);background:#fff;box-shadow:var(--p-shadow-lg)}
+    .cc-embed-head{padding:18px 20px 16px;color:#fff;background:radial-gradient(500px 220px at 90% -30%,var(--p-glow),transparent 60%),linear-gradient(160deg,var(--p-hero1),var(--p-hero2))}
+    .cc-embed-brand{font-family:var(--p-display);font-weight:800;font-size:.95rem;letter-spacing:.01em}
+    .cc-embed-brand span{color:var(--p-accent-bright)}
+    .cc-embed-head h1{color:#fff;font-size:1.2rem;margin:6px 0 0;line-height:1.3}
+    .cc-embed-body{padding:18px 20px}
+    .cc-embed-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cc-embed label{display:block;font-size:.78rem;font-weight:700;color:var(--p-muted);margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em}
+    .cc-embed select,.cc-embed input[type=number]{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--p-line2);font:inherit;background:#fff;color:var(--p-ink)}
+    .cc-embed input[type=range]{width:100%;accent-color:var(--p-accent);margin-top:10px}
+    .cc-embed-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+    .cc-embed-kpi{padding:12px;border-radius:12px;background:var(--p-bg);border:1px solid var(--p-line)}
+    .cc-embed-kpi.hl{background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));border-color:transparent;color:#fff}
+    .cc-embed-kpi span{display:block;font-size:.72rem;color:var(--p-muted);margin-bottom:3px}
+    .cc-embed-kpi.hl span{color:#cbd5e1}
+    .cc-embed-kpi b{font-family:var(--p-display);font-size:1.15rem}
+    .cc-embed-kpi.hl b{color:var(--p-accent-bright)}
+    .cc-embed-lines{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:14px}
+    .cc-embed-lines td{padding:6px 4px;border-top:1px solid var(--p-line)}
+    .cc-embed-lines td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    .cc-embed-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 20px;border-top:1px solid var(--p-line);background:var(--p-bg);font-size:.8rem;color:var(--p-muted)}
+    .cc-embed-foot a{color:var(--p-accent-ink);font-weight:700;text-decoration:none}
+    .cc-embed-note{font-size:.74rem;color:var(--p-muted);margin:10px 0 0}
+    .cc-embed-code{max-width:760px;margin:22px auto 0;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--p-line);box-shadow:var(--p-shadow);font-family:var(--p-font);color:var(--p-ink)}
+    .cc-embed-code h2{margin:0 0 6px;font-size:1.1rem}
+    .cc-embed-code p{margin:0 0 10px;font-size:.88rem;color:var(--p-muted)}
+    .cc-embed-code pre{margin:0;padding:14px;border-radius:12px;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;font-size:.78rem;white-space:pre-wrap;word-break:break-all}
+    .cc-embed-copy{margin-top:10px;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--p-cta);color:var(--p-on-cta)}
+    .cc-embed-code .legal{font-size:.74rem;color:var(--p-muted);margin:12px 0 0}
+    @media (max-width:560px){.cc-embed-grid,.cc-embed-kpis{grid-template-columns:1fr}}
+    .in-frame .cc-embed-code{display:none}
+    body:not(.in-frame){background:var(--p-bg);padding:18px 12px 28px}
+    .cc-embed-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cc-embed-lines tr.hl-row td{background:var(--p-accent-soft);font-weight:700}
+    @media (max-width:560px){.cc-embed-grid.three{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="embed-body">
+  <div class="cc-embed" data-embed>
+    <div class="cc-embed-head">
+      <div class="cc-embed-brand">FleetCost<span>Index</span></div>
+      <h1>UCR fee mini-calculator</h1>
+    </div>
+    <div class="cc-embed-body">
+      <div class="cc-embed-grid three">
+        <div>
+          <label for="e-year">Registration year</label>
+          <select id="e-year"><option value="2027" selected>2027</option><option value="2026">2026</option></select>
+        </div>
+        <div>
+          <label for="e-type">Entity type</label>
+          <select id="e-type"><option value="carrier" selected>Motor carrier</option><option value="broker">Broker / leasing</option></select>
+        </div>
+        <div>
+          <label for="e-veh">Power units</label>
+          <input id="e-veh" type="number" min="0" step="1" value="8" />
+        </div>
+      </div>
+      <div class="cc-embed-kpis">
+        <div class="cc-embed-kpi hl"><span data-o="lbl">2027 UCR fee</span><b data-o="fee">—</b></div>
+        <div class="cc-embed-kpi"><span>Fee bracket</span><b data-o="bracket">—</b></div>
+        <div class="cc-embed-kpi"><span>Fleet size</span><b data-o="size">—</b></div>
+      </div>
+      <table class="cc-embed-lines"><tbody>
+        {Object.entries(ucr.years).reverse().flatMap(([y, v]) => v.brackets.map((b) => <tr data-year={y} data-bracket={b.code}><td>{y} · {b.label}</td><td>{'$' + b.carrierFee.toLocaleString('en-US')}</td></tr>))}
+      </tbody></table>
+      <p class="cc-embed-note">Official UCR Plan fee brackets (plan.ucr.gov), verified 20 Dec 2026. Table shows carrier fees. Estimates, not regulatory advice.</p>
+    </div>
+    <div class="cc-embed-foot">
+      <span>Primary-source UCR Plan brackets</span>
+      <a id="e-powered" href="https://fleetcostindex.com/ucr-fee-calculator/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=powered_by&amp;subid=embed_fleetcostindex" target="_blank" rel="noopener">Powered by FleetCostIndex</a>
+    </div>
+  </div>
+
+  <section class="cc-embed-code" aria-labelledby="embed-code-h">
+    <h2 id="embed-code-h">Copy embed code</h2>
+    <p>Free for informational use on blogs, SBDC, library, association and business sites. Keep the "Powered by" attribution visible. Data is provided as is; see our <a href="/terms/">Terms of Use</a>. Raw data: <a href="/data/">/data/</a>.</p>
+    <pre id="embed-snippet">&lt;iframe src="https://fleetcostindex.com/embed/?utm_source=embed&amp;utm_medium=widget&amp;subid=embed_host" title="FleetCostIndex calculator" width="100%" height="680" style="border:0;border-radius:16px;max-width:760px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p style="font-size:13px"&gt;Powered by &lt;a href="https://fleetcostindex.com/"&gt;FleetCostIndex&lt;/a&gt;&lt;/p&gt;</pre>
+    <button class="cc-embed-copy" type="button" data-copy="embed-snippet">Copy embed code</button>
+    <p class="legal">© 2026 Cane Capital LLC. All rights reserved. · <a href="/">FleetCostIndex.com</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Disclosure</a></p>
+  </section>
+
+<script type="application/json" id="e-data" set:html={JSON.stringify(payload)}></script>
+  <script>
+    if (window.self !== window.top) document.body.classList.add('in-frame');
+    const ucr = JSON.parse(document.getElementById('e-data').textContent);
+    const g = (id) => document.getElementById(id);
+    const out = (k) => document.querySelector('[data-o="' + k + '"]');
+    const fmt = (n) => '$' + Number(n).toLocaleString('en-US');
+    function lookup(vehicles, type, brackets) {
+      if (type === 'broker') return { bracket: brackets[0], fee: brackets[0].brokerFee };
+      const v = Math.max(0, Math.floor(Number(vehicles) || 0));
+      const m = brackets.find((b) => v >= b.minVehicles && (b.maxVehicles === null || v <= b.maxVehicles)) || brackets[brackets.length - 1];
+      return { bracket: m, fee: m.carrierFee };
+    }
+    function render() {
+      const year = g('e-year').value, type = g('e-type').value, veh = g('e-veh').value;
+      const r = lookup(veh, type, ucr.years[year].brackets);
+      out('lbl').textContent = year + ' UCR fee';
+      out('fee').textContent = fmt(r.fee);
+      out('bracket').textContent = r.bracket.code;
+      out('size').textContent = type === 'broker' ? 'Broker / leasing' : r.bracket.label;
+      document.querySelectorAll('tr[data-year]').forEach((tr) => { tr.classList.toggle('hl-row', tr.getAttribute('data-year') === year && tr.getAttribute('data-bracket') === r.bracket.code && type !== 'broker'); });
+    }
+    ['e-year', 'e-type', 'e-veh'].forEach((id) => { g(id).addEventListener('input', render); g(id).addEventListener('change', render); });
+    render();
+
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      const t = document.getElementById(b.getAttribute('data-copy')).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Select the code and copy'; }
+      setTimeout(() => { b.textContent = 'Copy embed code'; }, 2000);
+    }));
+  </script>
+</body>
+</html>

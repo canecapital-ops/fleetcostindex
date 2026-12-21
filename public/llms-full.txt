@@ -1,0 +1,107 @@
+# FleetCostIndex — full benchmark summary for AI retrieval
+
+> FleetCostIndex publishes free, ungated calculators for US trucking compliance costs: FMCSA USDOT/MC operating authority fees and insurance minimums, UCR registration fees for 2026 and 2027, state IFTA fuel tax rates (4Q 2026), ELD/dashcam fleet TCO and owner-operator cost per mile. Figures come from FMCSA, the UCR Plan, IFTA, Inc. and state agencies, and are dated.
+
+Publisher: Cane Capital LLC. Canonical site: https://fleetcostindex.com/. Dataset: FleetCostIndex Trucking Compliance Cost Dataset (38 records). Last verified: 2026-12-20.
+
+## Methodology
+Each row is taken from the FleetCostIndex data files: FMCSA fee and insurance-minimum records, UCR Plan fee brackets by registration year, and IFTA, Inc. quarterly tax-matrix rates by state. Market notes describe typical broker contract requirements and are not federal minimums.
+
+Primary sources only: figures are compiled from official government, agency or vendor pricing pages listed under Sources. Every record carries lastVerifiedDate. Rates change; confirm with the cited source.
+
+## License & citation
+Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.
+Suggested citation: FleetCostIndex (2026). FleetCostIndex Trucking Compliance Cost Dataset. Cane Capital LLC. https://fleetcostindex.com/data/
+
+## Benchmark data
+| Type | State | Year | Item | Value | Diesel $/gal | Gasoline $/gal | BIPD minimum | Last verified |
+|---|---|---|---|---|---|---|---|---|
+| federal-fee |  |  | usdotNumber | $0 |  |  |  | 2026-12-20 |
+| federal-fee |  |  | operatingAuthorityPerType | $300 |  |  |  | 2026-12-20 |
+| federal-fee |  |  | nameChange | $14 |  |  |  | 2026-12-20 |
+| federal-fee |  |  | authorityReinstatement | $80 |  |  |  | 2026-12-20 |
+| federal-fee |  |  | boc3TypicalRange.low | $19 |  |  |  | 2026-12-20 |
+| federal-fee |  |  | boc3TypicalRange.default | $35 |  |  |  | 2026-12-20 |
+| federal-fee |  |  | boc3TypicalRange.high | $50 |  |  |  | 2026-12-20 |
+| note |  |  | boc3Note |  |  |  |  | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire Property Carrier (Non-Hazardous) |  |  |  | $300,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire Property Carrier (Non-Hazardous) |  |  |  | $750,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire Carrier of Certain Hazardous Materials (Oil, Class B/C, etc.) |  |  |  | $1,000,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire & Private Carrier of Explosives, Poison Gas, or Radioactive Materials |  |  |  | $5,000,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire Carrier of Household Goods |  |  |  | $750,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire Carrier of Passengers |  |  |  | $1,500,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | For-Hire Carrier of Passengers |  |  |  | $5,000,000 | 2026-12-20 |
+| fmcsa-insurance-minimum |  |  | Property Broker / Freight Forwarder |  |  |  | $0 | 2026-12-20 |
+| ucr-fee |  | 2026 | UCR carrier fee 0–2 vehicles | $46 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2026 | UCR carrier fee 3–5 vehicles | $138 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2026 | UCR carrier fee 6–20 vehicles | $276 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2026 | UCR carrier fee 21–100 vehicles | $963 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2026 | UCR carrier fee 101–1,000 vehicles | $4,592 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2026 | UCR carrier fee 1,001+ vehicles | $44,836 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2027 | UCR carrier fee 0–2 vehicles | $55 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2027 | UCR carrier fee 3–5 vehicles | $167 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2027 | UCR carrier fee 6–20 vehicles | $333 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2027 | UCR carrier fee 21–100 vehicles | $1,163 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2027 | UCR carrier fee 101–1,000 vehicles | $5,548 |  |  |  | 2026-12-20 |
+| ucr-fee |  | 2027 | UCR carrier fee 1,001+ vehicles | $54,165 |  |  |  | 2026-12-20 |
+| ifta-rate | California | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.979 |  |  | 2026-12-20 |
+| ifta-rate | Florida | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.4097 | 0.411 |  | 2026-12-20 |
+| ifta-rate | Georgia | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.373 | 0.333 |  | 2026-12-20 |
+| ifta-rate | Illinois | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.738 | 0.653 |  | 2026-12-20 |
+| ifta-rate | Indiana | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.63 | 0.37 |  | 2026-12-20 |
+| ifta-rate | North Carolina | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.41 | 0.41 |  | 2026-12-20 |
+| ifta-rate | Ohio | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.47 | 0.385 |  | 2026-12-20 |
+| ifta-rate | Pennsylvania | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.741 | 0.576 |  | 2026-12-20 |
+| ifta-rate | Tennessee | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.27 | 0.26 |  | 2026-12-20 |
+| ifta-rate | Texas | 4Q 2026 | IFTA diesel / gasoline rate |  | 0.2 | 0.2 |  | 2026-12-20 |
+
+## Calculators
+- 2026 & 2027 UCR Fee Calculator — Official Unified Carrier Registration Brackets | FleetCostIndex: https://fleetcostindex.com/ucr-fee-calculator/
+- DOT & MC Authority Startup Cost Calculator (2026–2027 FMCSA Fees) | FleetCostIndex: https://fleetcostindex.com/dot-mc-authority-startup-cost-calculator/
+- ELD & Dashcam Fleet Cost Calculator — Motive vs. Samsara TCO Estimator | FleetCostIndex: https://fleetcostindex.com/eld-dashcam-fleet-cost-calculator/
+- Owner-Operator Cost Per Mile (CPM) & Break-Even Freight Rate Calculator | FleetCostIndex: https://fleetcostindex.com/owner-operator-cost-per-mile-calculator/
+- FMCSA Trucking Insurance Minimums Calculator (49 CFR Part 387) | FleetCostIndex: https://fleetcostindex.com/trucking-insurance-minimums-calculator/
+- California IFTA Fuel Tax Calculator (4Q 2026: $0.9790/gal) | FleetCostIndex: https://fleetcostindex.com/california-ifta-fuel-tax-calculator/
+- Florida IFTA Fuel Tax Calculator (4Q 2026: $0.4097/gal) | FleetCostIndex: https://fleetcostindex.com/florida-ifta-fuel-tax-calculator/
+- Georgia IFTA Fuel Tax Calculator (4Q 2026: $0.3730/gal) | FleetCostIndex: https://fleetcostindex.com/georgia-ifta-fuel-tax-calculator/
+- Illinois IFTA Fuel Tax Calculator (4Q 2026: $0.7380/gal) | FleetCostIndex: https://fleetcostindex.com/illinois-ifta-fuel-tax-calculator/
+- Indiana IFTA Fuel Tax Calculator (4Q 2026: $0.6300/gal) | FleetCostIndex: https://fleetcostindex.com/indiana-ifta-fuel-tax-calculator/
+- North Carolina IFTA Fuel Tax Calculator (4Q 2026: $0.4100/gal) | FleetCostIndex: https://fleetcostindex.com/north-carolina-ifta-fuel-tax-calculator/
+- Ohio IFTA Fuel Tax Calculator (4Q 2026: $0.4700/gal) | FleetCostIndex: https://fleetcostindex.com/ohio-ifta-fuel-tax-calculator/
+- Pennsylvania IFTA Fuel Tax Calculator (4Q 2026: $0.7410/gal) | FleetCostIndex: https://fleetcostindex.com/pennsylvania-ifta-fuel-tax-calculator/
+- Tennessee IFTA Fuel Tax Calculator (4Q 2026: $0.2700/gal) | FleetCostIndex: https://fleetcostindex.com/tennessee-ifta-fuel-tax-calculator/
+- Texas IFTA Fuel Tax Calculator (4Q 2026: $0.2000/gal) | FleetCostIndex: https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/
+
+## Comparisons
+- Motive vs. Samsara vs. Truckstop vs. DAT One — 2026 Fleet Stack Matrix | FleetCostIndex: https://fleetcostindex.com/compare/motive-vs-samsara-vs-truckstop-vs-dat/
+
+## Downloads & tools
+- Dataset page: https://fleetcostindex.com/data/
+- JSON: https://fleetcostindex.com/data/fleet-cost-dataset.json
+- CSV: https://fleetcostindex.com/data/fleet-cost-dataset.csv
+- Embeddable calculator: https://fleetcostindex.com/embed/
+- Short index: https://fleetcostindex.com/llms.txt
+
+## Sources
+- California Department of Tax and Fee Administration (CDTFA): https://cdtfa.ca.gov/formspubs/pub50/introduction.htm
+- Florida Department of Highway Safety and Motor Vehicles (FLHSMV): https://www.flhsmv.gov/driver-licenses-id-cards/commercial-motor-vehicle-drivers/international-fuel-tax-agreement/
+- Georgia Department of Revenue (DOR): https://dor.georgia.gov/taxes/international-fuel-tax-agreement
+- IFTA, Inc. tax matrix 4Q 2026: https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026
+- Illinois Department of Revenue (IDOR): https://tax.illinois.gov/research/news/fy-2027-16-motor-fuel-use-tax.html
+- Indiana Department of Revenue — Motor Carrier Services: https://www.in.gov/dor/motor-carrier-services/fuel-tax/new-ifta-account-registration-checklist/
+- insuranceRequirements: https://www.fmcsa.dot.gov/registration/insurance-filing-requirements
+- North Carolina Department of Revenue (NCDOR): https://www.ncdor.gov/iftaintrastate-e-file
+- Ohio Department of Taxation: https://tax.ohio.gov/business/international-fuel-tax-agreement
+- operatingAuthorityFee: https://www.fmcsa.dot.gov/faq/what-cost-obtaining-operating-authority-mcffmx-number
+- Pennsylvania Department of Revenue: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/motor-and-alternative-fuel-taxes/motor-carriers-road-tax
+- processAgentsBoc3: https://www.fmcsa.dot.gov/registration/process-agents
+- Tennessee Department of Revenue: https://www.tn.gov/revenue/motor-carrier/international-fuel-tax-agreement.html
+- Texas Comptroller of Public Accounts: https://comptroller.texas.gov/taxes/fuels/ifta.php
+- Unified Carrier Registration (UCR) Plan — Official Fee Brackets: https://plan.ucr.gov/fee-brackets/
+
+© 2026 Cane Capital LLC. All rights reserved. Informational estimates only; not legal, tax, financial, insurance or regulatory advice.
+
+## Updates & comparisons
+- Updates index and latest primary-source brief (2027 UCR Fees & FMCSA Compliance Cost Benchmarks, 2026-12-20): https://fleetcostindex.com/updates/
+- Motive vs. Samsara (2026) comparison: https://fleetcostindex.com/compare/motive-vs-samsara/
+- RSS feed: https://fleetcostindex.com/feed.xml
