@@ -5,6 +5,7 @@ import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadFmcsaAuthority, loadUcrFees, loadAffiliates } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
 import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
+import PayTruckFactoringCard from "../../components/PayTruckFactoringCard.astro";
 
 const fmcsa = loadFmcsaAuthority();
 const ucr = loadUcrFees();
@@ -235,6 +236,7 @@ const jsonLd = [
       </section>
     </div>
     <div class="container"><CfxFactoringCard slot="cfx-dot-mc-authority-startup-cost-calculator" /></div>
+    <div class="container"><PayTruckFactoringCard slot="paytruck-dot-mc-authority-startup-cost-calculator" /></div>
     <div class="container"><NextSteps /></div>
   </main>
 

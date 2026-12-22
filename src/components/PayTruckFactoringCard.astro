@@ -1,0 +1,49 @@
+---
+// PayTruck on-demand freight factoring referral CTA (Cane Capital LLC referral account, ops@fleetcostindex.com).
+// Referral links received from PayTruck Dec 22, 2026. Signup link preferred for carrier signup CTAs.
+// No factoring rates, fees, or commission rates are stated on the site.
+export interface Props { slot?: string }
+const { slot = "paytruck-factoring" } = Astro.props;
+const PAYTRUCK_URL = "https://carrierportal.paytruck.us/signup?ref=thgpx7rr";
+const hid = "paytruck-h-" + slot;
+---
+<section class="section paytruck-partner-section" aria-labelledby={hid} data-partner-card="paytruck">
+  <div class="paytruck-partner">
+    <div class="paytruck-partner-copy">
+      <div class="cta-cat">On-Demand Freight Factoring &middot; Partner</div>
+      <h2 id={hid} class="paytruck-partner-title">Another Freight Factoring Option &mdash; PayTruck</h2>
+      <p class="paytruck-partner-text">PayTruck is an on-demand freight factoring provider for owner-operators, small fleets, and subhaulers. PayTruck describes its model as factoring only the loads a carrier chooses, with an advance paid once the load is verified and the balance paid when the broker pays. Compare PayTruck&rsquo;s current terms directly on its carrier signup page.</p>
+      <ul class="cta-list paytruck-partner-list">
+        <li>On-demand factoring: assign only the loads you choose</li>
+        <li>Built for owner-operators, small fleets, and subhaulers</li>
+        <li>Carrier signup through PayTruck&rsquo;s carrier portal</li>
+      </ul>
+    </div>
+    <div class="paytruck-partner-action">
+      <a
+        class="btn btn-primary paytruck-partner-btn"
+        href={PAYTRUCK_URL}
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        data-affiliate="paytruck"
+        data-vendor="paytruck"
+        data-cta-slot={slot}
+      >
+        Sign Up with PayTruck &rarr;
+      </a>
+      <div class="cta-foot paytruck-partner-foot">
+        Referral link: Cane Capital LLC may earn a referral fee if you sign up with PayTruck, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.paytruck-partner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#eef4ff 0%,#fff 55%);border:1px solid #c9d8f5;border-left:5px solid #1d4ed8;box-shadow:var(--p-shadow)}
+.paytruck-partner-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0f172a);line-height:1.25}
+.paytruck-partner-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--ink-muted,#475569)}
+.paytruck-partner-list{margin-top:10px!important}
+.paytruck-partner-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.paytruck-partner-btn{width:100%}
+.paytruck-partner-foot{line-height:1.45}
+@media (max-width:760px){.paytruck-partner{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>
