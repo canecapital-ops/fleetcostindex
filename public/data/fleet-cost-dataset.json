@@ -2,10 +2,10 @@
   "dataset": "FleetCostIndex Trucking Compliance Cost Dataset",
   "publisher": "Cane Capital LLC",
   "site": "https://fleetcostindex.com/",
-  "description": "FMCSA operating authority fees and insurance minimums, UCR fee brackets for 2026 and 2027, and 4Q 2026 IFTA fuel tax rates for 10 states, with official source URLs and last-verified dates.",
-  "dateModified": "2026-12-20",
+  "description": "FMCSA operating authority fees and insurance minimums, UCR fee brackets for 2026 and 2027, and 4Q 2026 IFTA fuel tax rates for 13 states, with official source URLs and last-verified dates.",
+  "dateModified": "2026-12-21",
   "methodology": "Each row is taken from the FleetCostIndex data files: FMCSA fee and insurance-minimum records, UCR Plan fee brackets by registration year, and IFTA, Inc. quarterly tax-matrix rates by state. Market notes describe typical broker contract requirements and are not federal minimums.",
-  "recordCount": 38,
+  "recordCount": 41,
   "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.",
   "records": [
     {
@@ -748,6 +748,81 @@
       ],
       "calculatorUrl": "https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/",
       "sourceUrls": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026 | https://comptroller.texas.gov/taxes/fuels/ifta.php"
+    },
+    {
+      "recordType": "ifta-rate",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "quarter": "4Q 2026",
+      "item": "IFTA diesel / gasoline rate",
+      "dieselRateUsdPerGal": 0.524,
+      "gasolineRateUsdPerGal": 0.524,
+      "surchargeUsdPerGal": 0,
+      "note": "",
+      "matrixUpdated": "2026-12-21",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "IFTA, Inc. tax matrix 4Q 2026",
+          "url": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026"
+        },
+        {
+          "name": "Michigan Department of Treasury — Motor Fuel Taxes",
+          "url": "https://www.michigan.gov/taxes/business-taxes/motor-fuel"
+        }
+      ],
+      "calculatorUrl": "https://fleetcostindex.com/michigan-ifta-fuel-tax-calculator/",
+      "sourceUrls": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026 | https://www.michigan.gov/taxes/business-taxes/motor-fuel"
+    },
+    {
+      "recordType": "ifta-rate",
+      "state": "Missouri",
+      "stateCode": "MO",
+      "quarter": "4Q 2026",
+      "item": "IFTA diesel / gasoline rate",
+      "dieselRateUsdPerGal": 0.295,
+      "gasolineRateUsdPerGal": 0.295,
+      "surchargeUsdPerGal": 0,
+      "note": "",
+      "matrixUpdated": "2026-12-21",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "IFTA, Inc. tax matrix 4Q 2026",
+          "url": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026"
+        },
+        {
+          "name": "Missouri Department of Transportation — Motor Carrier Services (IFTA)",
+          "url": "https://www.modot.org/ifta"
+        }
+      ],
+      "calculatorUrl": "https://fleetcostindex.com/missouri-ifta-fuel-tax-calculator/",
+      "sourceUrls": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026 | https://www.modot.org/ifta"
+    },
+    {
+      "recordType": "ifta-rate",
+      "state": "Wisconsin",
+      "stateCode": "WI",
+      "quarter": "4Q 2026",
+      "item": "IFTA diesel / gasoline rate",
+      "dieselRateUsdPerGal": 0.329,
+      "gasolineRateUsdPerGal": 0.329,
+      "surchargeUsdPerGal": 0,
+      "note": "",
+      "matrixUpdated": "2026-12-21",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "IFTA, Inc. tax matrix 4Q 2026",
+          "url": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026"
+        },
+        {
+          "name": "Wisconsin Department of Transportation — Motor Carriers & Truckers",
+          "url": "https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/default.aspx"
+        }
+      ],
+      "calculatorUrl": "https://fleetcostindex.com/wisconsin-ifta-fuel-tax-calculator/",
+      "sourceUrls": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026 | https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/default.aspx"
     }
   ]
 }

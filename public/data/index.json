@@ -10,8 +10,8 @@
   "datasets": [
     {
       "name": "FleetCostIndex Trucking Compliance Cost Dataset",
-      "recordCount": 38,
-      "dateModified": "2026-12-20",
+      "recordCount": 41,
+      "dateModified": "2026-12-21",
       "landingPage": "https://fleetcostindex.com/data/",
       "endpoints": [
         {
@@ -41,7 +41,10 @@
     "https://fleetcostindex.com/ohio-ifta-fuel-tax-calculator/",
     "https://fleetcostindex.com/pennsylvania-ifta-fuel-tax-calculator/",
     "https://fleetcostindex.com/tennessee-ifta-fuel-tax-calculator/",
-    "https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/"
+    "https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/michigan-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/missouri-ifta-fuel-tax-calculator/",
+    "https://fleetcostindex.com/wisconsin-ifta-fuel-tax-calculator/"
   ],
   "comparisons": [
     "https://fleetcostindex.com/compare/motive-vs-samsara-vs-truckstop-vs-dat/"

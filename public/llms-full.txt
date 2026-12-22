@@ -71,6 +71,9 @@ Suggested citation: FleetCostIndex (2026). FleetCostIndex Trucking Compliance Co
 - Pennsylvania IFTA Fuel Tax Calculator (4Q 2026: $0.7410/gal) | FleetCostIndex: https://fleetcostindex.com/pennsylvania-ifta-fuel-tax-calculator/
 - Tennessee IFTA Fuel Tax Calculator (4Q 2026: $0.2700/gal) | FleetCostIndex: https://fleetcostindex.com/tennessee-ifta-fuel-tax-calculator/
 - Texas IFTA Fuel Tax Calculator (4Q 2026: $0.2000/gal) | FleetCostIndex: https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/
+- Michigan IFTA Fuel Tax Calculator (4Q 2026: $0.5240/gal) | FleetCostIndex: https://fleetcostindex.com/michigan-ifta-fuel-tax-calculator/
+- Missouri IFTA Fuel Tax Calculator (4Q 2026: $0.2950/gal) | FleetCostIndex: https://fleetcostindex.com/missouri-ifta-fuel-tax-calculator/
+- Wisconsin IFTA Fuel Tax Calculator (4Q 2026: $0.3290/gal) | FleetCostIndex: https://fleetcostindex.com/wisconsin-ifta-fuel-tax-calculator/
 
 ## Comparisons
 - Motive vs. Samsara vs. Truckstop vs. DAT One — 2026 Fleet Stack Matrix | FleetCostIndex: https://fleetcostindex.com/compare/motive-vs-samsara-vs-truckstop-vs-dat/

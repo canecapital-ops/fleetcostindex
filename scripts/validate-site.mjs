@@ -25,10 +25,10 @@ const fmcsa = JSON.parse(fs.readFileSync(path.join(DATA, "federal/fmcsa-authorit
 const stateFiles = fs.readdirSync(path.join(DATA, "states")).filter((f) => f.endsWith(".json")).sort();
 const states = stateFiles.map((f) => JSON.parse(fs.readFileSync(path.join(DATA, "states", f), "utf8")));
 
-check("All 10 state IFTA JSON files exist with verified 4Q 2026 rates", () => {
-  assert.equal(states.length, 10, `Expected 10 states, got ${states.length}`);
+check("All 13 state IFTA JSON files exist with verified 4Q 2026 rates", () => {
+  assert.equal(states.length, 13, `Expected 13 states, got ${states.length}`);
   for (const s of states) {
-    assert.equal(s.lastVerifiedDate, "2026-12-20", `${s.code} missing lastVerifiedDate`);
+    assert.ok(["2026-12-20", "2026-12-21"].includes(s.lastVerifiedDate), `${s.code} missing lastVerifiedDate`);
     assert.ok(typeof s.dieselRate === "number" && s.dieselRate > 0, `${s.code} invalid dieselRate`);
     assert.ok(s.stateAgencyUrl.startsWith("https://"), `${s.code} invalid stateAgencyUrl`);
     assert.ok(s.faqs.length >= 3, `${s.code} needs >= 3 FAQs`);
