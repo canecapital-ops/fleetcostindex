@@ -286,5 +286,32 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       document.addEventListener('contextmenu', fire, true);
     })();
   </script>
+  {/* Microsoft Advertising UET: Samsara affiliate CTA clicks -> custom event "samsara_affiliate_click" (category "affiliate", label = link href, fallback page path). */}
+  <script is:inline>
+    (function () {
+      var SEL = 'a[data-affiliate="samsara"], a[href*="partner.samsara.com"]';
+      var lastA = null, lastT = 0;
+      function fire(e) {
+        try {
+          var t = e.target;
+          if (t && t.nodeType === 3) t = t.parentNode;
+          var a = t && t.closest ? t.closest(SEL) : null;
+          if (!a) return;
+          var now = Date.now();
+          if (a === lastA && now - lastT < 800) return;
+          lastA = a; lastT = now;
+          var label = a.href || a.getAttribute('href') || location.pathname;
+          window.uetq = window.uetq || [];
+          window.uetq.push('event', 'samsara_affiliate_click', {
+            event_category: 'affiliate',
+            event_label: label
+          });
+        } catch (err) {}
+      }
+      document.addEventListener('click', fire, true);
+      document.addEventListener('auxclick', function (e) { if (e.button === 1) fire(e); }, true);
+      document.addEventListener('contextmenu', fire, true);
+    })();
+  </script>
 </body>
 </html>

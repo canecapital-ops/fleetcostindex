@@ -10,6 +10,9 @@ export interface Props {
 
 const { vendor, subId, compact = false } = Astro.props;
 const href = buildOutboundUrl(vendor, subId);
+// Samsara affiliate CTA (partner link, live Dec 23, 2026): data-affiliate="samsara" -> UET
+// "samsara_affiliate_click" (BaseLayout). No data-partner/data-subid so the attribution script never appends cc_ref.
+const isSamsaraAffiliate = vendor.id === "samsara" && Boolean(vendor.trackingUrl);
 ---
 <div class="cta-card">
   <div>
@@ -24,6 +27,20 @@ const href = buildOutboundUrl(vendor, subId);
     )}
   </div>
   <div>
+    {isSamsaraAffiliate ? (
+    <a
+      class="btn btn-primary"
+      style="width:100%;"
+      href={href}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      data-affiliate="samsara"
+      data-vendor={vendor.id}
+      data-cta-slot={compact ? "cta-card-compact" : "cta-card"}
+    >
+      {vendor.ctaLabel} &rarr;
+    </a>
+    ) : (
     <a
       class="btn btn-primary"
       style="width:100%;"
@@ -37,8 +54,15 @@ const href = buildOutboundUrl(vendor, subId);
     >
       {vendor.ctaLabel} &rarr;
     </a>
+    )}
+    {isSamsaraAffiliate ? (
+    <div class="cta-foot" style="margin-top:6px;">
+      Affiliate link: Cane Capital LLC may earn a referral fee if you sign up with Samsara, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+    </div>
+    ) : (
     <div class="cta-foot" style="margin-top:6px;">
       Official vendor site • <a href="/disclosure/">Partner disclosure</a>
     </div>
+    )}
   </div>
 </div>

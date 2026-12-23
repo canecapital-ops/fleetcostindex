@@ -35,12 +35,13 @@ check("All 13 state IFTA JSON files exist with verified 4Q 2026 rates", () => {
   }
 });
 
-check("Affiliates JSON has trackingUrl: null and verified official URLs", () => {
+check("Affiliates JSON: Samsara tracking link live (Dec 23, 2026); others trackingUrl null; verified official URLs", () => {
+  assert.equal(affiliates.vendors.samsara.trackingUrl, "https://partner.samsara.com/t7q51jd311dr", "samsara trackingUrl must be the verified partner link");
   assert.equal(affiliates.lastVerifiedDate, "2026-12-20");
   for (const key of ["motive", "samsara", "truckstop", "dat", "hiscox"]) {
     const v = affiliates.vendors[key];
     assert.ok(v, `Missing vendor ${key}`);
-    assert.equal(v.trackingUrl, null, `${key} trackingUrl must be null`);
+    if (key !== "samsara") assert.equal(v.trackingUrl, null, `${key} trackingUrl must be null`);
     assert.ok(v.destinationUrl.startsWith("https://"), `${key} destinationUrl must be https`);
   }
 });
