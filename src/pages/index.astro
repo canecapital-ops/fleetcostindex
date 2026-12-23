@@ -6,6 +6,7 @@ import NextSteps from '../components/NextSteps.astro';
 import CfxFactoringCard from "../components/CfxFactoringCard.astro";
 import PayTruckFactoringCard from "../components/PayTruckFactoringCard.astro";
 import LatestUpdates from '../components/LatestUpdates.astro';
+import TalkingShort from '../components/TalkingShort.astro';
 
 const states = loadAllStates();
 const affiliates = loadAffiliates();
@@ -60,6 +61,8 @@ const appSchema = {
   </section>
 
   <LatestUpdates />
+
+  <TalkingShort brand="FleetCostIndex" src="/video/fleetcostindex-talking-short.mp4" poster="/video/fleetcostindex-talking-short-poster.jpg" youtube="https://youtube.com/shorts/qIUJNvrj_kE" heading="See FleetCostIndex in 26 seconds" blurb="A quick look at how FleetCostIndex breaks down DOT/MC authority, UCR, IFTA and fleet compliance costs from official sources. Then use the free calculators below." />
 
   <main>
     <div class="container">
