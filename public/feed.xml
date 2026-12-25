@@ -6,8 +6,15 @@
     <atom:link href="https://fleetcostindex.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source regulatory and pricing updates, comparisons and open data from FleetCostIndex, published by Cane Capital LLC.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 02:00:00 -0600</lastBuildDate>
     <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>Truckstop vs. DAT One (2026): Carrier Load Board Pricing</title>
+      <link>https://fleetcostindex.com/compare/truckstop-vs-dat/</link>
+      <guid isPermaLink="true">https://fleetcostindex.com/compare/truckstop-vs-dat/</guid>
+      <pubDate>Fri, 25 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Verified head-to-head comparison of Truckstop and DAT One carrier load board plans, monthly prices, 12-month cost for a 1-truck owner-operator and a 5-truck fleet, broker credit data, rate insights and factoring.</description>
+    </item>
     <item>
       <title>2027 UCR Registration Fees and FMCSA Compliance Cost Benchmarks</title>
       <link>https://fleetcostindex.com/updates/#2027-ucr-fees-fmcsa-compliance-cost-benchmarks</link>

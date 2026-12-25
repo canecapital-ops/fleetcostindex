@@ -103,6 +103,7 @@ const expectedRoutes = [
   "/owner-operator-cost-per-mile-calculator/",
   "/trucking-insurance-minimums-calculator/",
   "/compare/motive-vs-samsara-vs-truckstop-vs-dat/",
+  "/compare/truckstop-vs-dat/",
   "/about/",
   "/disclosure/",
   "/privacy/",
@@ -121,7 +122,7 @@ check(`All ${expectedRoutes.length} expected HTML routes + sitemap.xml + robots.
 
 const validRouteSet = new Set(expectedRoutes);
 for (const extra of ['/data/', '/embed/', '/data/llc-fee-dataset.json', '/data/llc-fee-dataset.csv', '/data/stack-cost-dataset.json', '/data/stack-cost-dataset.csv', '/data/fleet-cost-dataset.json', '/data/fleet-cost-dataset.csv', '/llms.txt', '/llms-full.txt']) validRouteSet.add(extra); // growth-stack routes
-for (const fresh of ['/feed.xml', '/feed.xml/', '/updates/', '/compare/motive-vs-samsara/']) validRouteSet.add(fresh); // freshness layer routes
+for (const fresh of ['/feed.xml', '/feed.xml/', '/updates/', '/compare/motive-vs-samsara/', '/compare/truckstop-vs-dat/', '/support/']) validRouteSet.add(fresh); // freshness layer routes
 
 check("Every built HTML page has valid canonical, meta, JSON-LD, and zero broken internal links", () => {
   for (const r of expectedRoutes) {

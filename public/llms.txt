@@ -36,6 +36,7 @@ FleetCostIndex is operated by Cane Capital LLC. All figures are informational es
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://fleetcostindex.com/updates/): 2027 UCR Fees & FMCSA Compliance Cost Benchmarks (2026-12-20)
+- [Truckstop vs. DAT One (2026) head-to-head comparison](https://fleetcostindex.com/compare/truckstop-vs-dat/)
 - [Motive vs. Samsara (2026) head-to-head comparison](https://fleetcostindex.com/compare/motive-vs-samsara/)
 - [RSS 2.0 feed](https://fleetcostindex.com/feed.xml)
 

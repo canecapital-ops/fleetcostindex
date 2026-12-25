@@ -106,5 +106,6 @@ Suggested citation: FleetCostIndex (2026). FleetCostIndex Trucking Compliance Co
 
 ## Updates & comparisons
 - Updates index and latest primary-source brief (2027 UCR Fees & FMCSA Compliance Cost Benchmarks, 2026-12-20): https://fleetcostindex.com/updates/
+- Truckstop vs. DAT One (2026) comparison: https://fleetcostindex.com/compare/truckstop-vs-dat/
 - Motive vs. Samsara (2026) comparison: https://fleetcostindex.com/compare/motive-vs-samsara/
 - RSS feed: https://fleetcostindex.com/feed.xml

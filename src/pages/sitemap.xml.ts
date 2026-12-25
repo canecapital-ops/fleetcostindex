@@ -16,16 +16,17 @@ export const GET: APIRoute = () => {
     "/disclosure/",
     "/privacy/",
     "/terms/",
-    "/data/", "/compare/motive-vs-samsara/", "/updates/",
+    "/data/", "/compare/truckstop-vs-dat/", "/compare/motive-vs-samsara/", "/updates/",
     "/embed/",
   ];
   const statePaths = states.map((s) => `/${s.slug}-ifta-fuel-tax-calculator/`);
   const allUrls = [...staticPaths, ...statePaths];
   const lastmod = "2026-12-20";
+  const fresh = new Set(["/", "/updates/", "/compare/truckstop-vs-dat/"]);
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls.map((p) => `  <url><loc>${origin}${p}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n")}
+${allUrls.map((p) => `  <url><loc>${origin}${p}</loc><lastmod>${fresh.has(p) ? "2026-12-25" : lastmod}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 

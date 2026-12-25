@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import AffiliateCtaCard from "../../../components/AffiliateCtaCard.astro";
+import { loadAffiliates } from "../../../lib/data";
+import NextSteps from '../../../components/NextSteps.astro';
+import CfxFactoringCard from "../../../components/CfxFactoringCard.astro";
+const affiliates = loadAffiliates();
+const v = affiliates.vendors;
+const canonicalPath = "/compare/truckstop-vs-dat/";
+const faqs = [
+  { q: "How much does Truckstop cost compared with DAT One?", a: "On the official pricing pages checked December 25, 2026, Truckstop carrier plans are Basic $42/month, Advanced $135/month and Pro $159/month, plus Heavy Haul Pro at $299/month. DAT One carrier plans are Standard $59/month, Enhanced $149/month, Pro $169/month, Select $259/month and Office $339/month. Both pages list monthly prices and exclude applicable fees and taxes where noted." },
+  { q: "What does a 1-truck owner-operator pay over 12 months?", a: "Multiplying the published monthly price by 12, and assuming the price does not change: Truckstop Basic is $504, Advanced $1,620 and Pro $1,908. DAT One Standard is $708, Enhanced $1,788 and Pro $2,028. Neither pricing page published a separate annual prepaid rate. Truckstop also lists a $42 non-refundable application fee that is credited toward the first month's subscription if the application is approved." },
+  { q: "Which load board includes broker credit checks?", a: "DAT One lists Broker Credit Data on every carrier plan, including Standard: brokers' average days to pay, credit scores and customer reviews. Truckstop lists Broker Factorability Data on Basic, Advanced and Pro, and adds Broker Rating on Advanced and Pro. Truckstop's carrier load board page describes the broker CreditStop profile as a Pro feature." },
+  { q: "Do Truckstop or DAT One publish a 5-truck fleet price?", a: "No separate 5-truck price is published. DAT One recommends Select ($259/month) for small fleets with 3+ trucks and Office ($339/month) for mid-large fleets with 10+ trucks. Truckstop prices its carrier plans by plan, and the Basic card is marked as a price per user, up to 3 users. A 5-truck fleet should confirm how many user licenses it needs before comparing annual cost." }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://fleetcostindex.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://fleetcostindex.com/updates/" },
+    { "@type": "ListItem", "position": 3, "name": "Truckstop vs. DAT One (2026)", "item": "https://fleetcostindex.com/compare/truckstop-vs-dat/" }
+  ] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "Truckstop vs. DAT One (2026)", "url": "https://fleetcostindex.com/compare/truckstop-vs-dat/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" }, "citation": ["https://truckstop.com/product/load-board/pricing/", "https://truckstop.com/product/load-board/carrier/", "https://www.dat.com/load-boards"] }
+];
+---
+<BaseLayout title={"Truckstop vs. DAT One (2026): Load Board Pricing for Carriers | FleetCostIndex"} description={"Head-to-head comparison of Truckstop and DAT One carrier load board plans: verified monthly prices, 12-month cost for a 1-truck owner-operator and a 5-truck fleet, broker credit data, rate insights and factoring. Verified December 25, 2026."} canonicalPath={canonicalPath} jsonLd={jsonLd}>
+
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/">Fleet Stack Matrix</a> &rsaquo; <span>Truckstop vs. DAT One</span></div>
+      <div class="hero-meta" style="margin-bottom:14px;"><span class="pill pill-amber">Verified Dec 25, 2026</span><span class="pill pill-slate">Load Boards</span></div>
+      <h1>Truckstop vs. DAT One: Carrier Load Board Pricing</h1>
+      <p class="lead">Side-by-side carrier plans from Truckstop and DAT One, using prices and feature lists published on each company's own pricing pages on December 25, 2026. Includes a 12-month cost view for a 1-truck owner-operator and a 5-truck fleet. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+
+  <main>
+  <div class="container">
+    <section class="section">
+      <h2 class="section-title">Published carrier plan prices</h2>
+      <div class="table-wrap card" style="padding:0;overflow-x:auto">
+        <table>
+          <thead><tr><th>Provider</th><th>Plan</th><th>Published monthly price</th><th>12 &times; monthly price</th><th>Vendor's recommended fit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Truckstop</strong></td><td>Basic</td><td>$42/month**</td><td>$504</td><td>Best for new owner-operators</td></tr>
+            <tr><td><strong>Truckstop</strong></td><td>Advanced</td><td>$135/month</td><td>$1,620</td><td>Best for experienced carriers</td></tr>
+            <tr><td><strong>Truckstop</strong></td><td>Pro</td><td>$159/month</td><td>$1,908</td><td>Best for carriers who want rate data</td></tr>
+            <tr><td><strong>Truckstop</strong></td><td>Heavy Haul Pro</td><td>$299/month</td><td>$3,588</td><td>Built for oversized freight; up to 3 users</td></tr>
+            <tr><td><strong>DAT One</strong></td><td>Standard</td><td>$59/month</td><td>$708</td><td>Partial load owner-operators</td></tr>
+            <tr><td><strong>DAT One</strong></td><td>Enhanced</td><td>$149/month</td><td>$1,788</td><td>New owner-operators</td></tr>
+            <tr><td><strong>DAT One</strong></td><td>Pro</td><td>$169/month</td><td>$2,028</td><td>Owner-operators with 1&ndash;3 trucks (marked most popular)</td></tr>
+            <tr><td><strong>DAT One</strong></td><td>Select</td><td>$259/month</td><td>$3,108</td><td>Small fleets with 3+ trucks</td></tr>
+            <tr><td><strong>DAT One</strong></td><td>Office</td><td>$339/month</td><td>$4,068</td><td>Mid-large fleets with 10+ trucks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub">The 12-month column is the published monthly price multiplied by 12. It is not a published annual plan: neither pricing page listed an annual prepaid rate on December 25, 2026. Truckstop states that amounts exclude applicable fees and taxes, and that a $42 non-refundable application fee applies; if approved, that fee is credited toward the first month's subscription. Truckstop's Basic card shows &ldquo;/ month**&rdquo;, and the footnote reads &ldquo;** Price per user. Up to 3 users.&rdquo; Sources: <a href="https://truckstop.com/product/load-board/pricing/" target="_blank" rel="noopener">Truckstop Load Board pricing</a> and <a href="https://www.dat.com/load-boards" target="_blank" rel="noopener">DAT load boards and pricing</a>.</p>
+
+      <h2 class="section-title">Annual and monthly cost: 1 truck vs. 5 trucks</h2>
+      <div class="tsd-toggle" role="group" aria-label="Show cost for fleet size">
+        <button type="button" class="btn btn-primary" data-tsd="one" aria-pressed="true">1-truck owner-operator</button>
+        <button type="button" class="btn btn-outline" data-tsd="five" aria-pressed="false">5-truck fleet</button>
+      </div>
+      <div class="table-wrap card" style="padding:0;overflow-x:auto" data-tsd-panel="one">
+        <table>
+          <thead><tr><th>Scenario</th><th>Truckstop</th><th>DAT One</th><th>Monthly difference</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lowest published carrier plan</strong></td><td>Basic: $42/month, $504 over 12 months</td><td>Standard: $59/month, $708 over 12 months</td><td>DAT One Standard is $17/month more ($204 over 12 months)</td></tr>
+            <tr><td><strong>Plan the vendor labels for new owner-operators</strong></td><td>Basic: $42/month, $504 over 12 months</td><td>Enhanced: $149/month, $1,788 over 12 months</td><td>DAT One Enhanced is $107/month more ($1,284 over 12 months)</td></tr>
+            <tr><td><strong>Plan the vendor labels for rate data or 1&ndash;3 trucks</strong></td><td>Pro (rate data): $159/month, $1,908 over 12 months</td><td>Pro (1&ndash;3 trucks): $169/month, $2,028 over 12 months</td><td>DAT One Pro is $10/month more ($120 over 12 months)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap card" style="padding:0;overflow-x:auto" data-tsd-panel="five" hidden>
+        <table>
+          <thead><tr><th>Scenario</th><th>Truckstop</th><th>DAT One</th><th>What is not published</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Small-fleet recommendation</strong></td><td>No plan is labeled by truck count. Listed carrier prices stay $42, $135 and $159 per month.</td><td>Select, recommended for small fleets with 3+ trucks: $259/month, $3,108 over 12 months</td><td>Truckstop does not publish a 5-truck price.</td></tr>
+            <tr><td><strong>One subscription at the rate-data tier</strong></td><td>Pro: $159/month, $1,908 over 12 months</td><td>Select: $259/month, $3,108 over 12 months</td><td>These are one-subscription list prices, not a quote for five trucks or five users.</td></tr>
+            <tr><td><strong>User licenses</strong></td><td>Basic is marked price per user, up to 3 users. Heavy Haul Pro is up to 3 users.</td><td>Office ($339/month) adds workgroups to collaborate with multiple users, and is recommended for mid-large fleets with 10+ trucks.</td><td>Confirm seat counts with each vendor before treating a list price as the fleet's annual cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub">Differences are calculated from the published monthly prices above. A 5-truck fleet is not the same as five user licenses, so the 5-truck view compares published plan prices rather than multiplying by truck count.</p>
+
+      <h2 class="section-title">Broker credit checks, rate insights and factoring</h2>
+      <div class="table-wrap card" style="padding:0;overflow-x:auto">
+        <table>
+          <thead><tr><th>Feature</th><th>Truckstop</th><th>DAT One</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Broker credit / payment data</strong></td><td>Broker Factorability Data on Basic, Advanced and Pro. Broker Rating on Advanced and Pro. The carrier load board page describes the broker CreditStop profile (authority status, insurance, bond and non-payment reports) as a Pro feature.</td><td>Broker Credit Data on all five carrier plans: brokers' average days to pay, credit scores and customer reviews. DAT says that, on average, its brokers pay within 28 days and have credit scores of 94 out of 100.</td></tr>
+            <tr><td><strong>Rate insights</strong></td><td>Rate Insights is listed on Pro only, along with real-time live loads, load comparison, the RPM Heat Map, multi-trip search and load alert notifications.</td><td>Average lane rates for van, reefer and flatbed: not listed on Standard; 15-day on Enhanced; 7-day on Pro; best available on Select and Office. Contract lane rate information is listed on Office.</td></tr>
+            <tr><td><strong>Book-now tools</strong></td><td>Book It Now on Advanced and Pro.</td><td>The carrier comparison table on the load board page does not list a book-now feature by carrier plan.</td></tr>
+            <tr><td><strong>Factoring</strong></td><td>Truckstop Factoring is offered to current, qualifying Truckstop Load Board subscribers. It is subject to underwriting approval, and a per-invoice fee applies. Factoring is not free.</td><td>DAT says the DAT One mobile app can help identify loads eligible for factoring. DAT also offers a freight factoring product, DAT Outgo. No factoring fee is published on the load board pricing page.</td></tr>
+            <tr><td><strong>Included tools on entry plans</strong></td><td>Basic includes unlimited load search, truck posting, private loads, backhaul search and free Truckstop TMS.</td><td>Standard includes searching and truck posting (up to 500 load searches per month), the DAT One mobile app, load match alarms, broker credit data and load counts by state.</td></tr>
+            <tr><td><strong>Payment support</strong></td><td>Not listed as a plan feature on the carrier pricing chart.</td><td>DAT Assurance payment support on Pro, Select and Office. Pro subscriptions = $250 credit, Select = $500 credit, Office = $1,000 credit, for help with past-due freight payments.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub">Sources: <a href="https://truckstop.com/product/load-board/pricing/" target="_blank" rel="noopener">Truckstop Load Board pricing and feature chart</a>, <a href="https://truckstop.com/product/load-board/carrier/" target="_blank" rel="noopener">Truckstop carrier load board</a>, and <a href="https://www.dat.com/load-boards" target="_blank" rel="noopener">DAT load board plans and pricing</a>, checked December 25, 2026.</p>
+
+      <h2 class="section-title">View official plans</h2>
+      <div class="grid-2">
+        <AffiliateCtaCard vendor={v.truckstop} subId="compare-truckstop-vs-dat-truckstop" />
+        <AffiliateCtaCard vendor={v.dat} subId="compare-truckstop-vs-dat-dat" />
+      </div>
+
+      <h2 class="section-title">Decision matrix</h2>
+      <div class="cc-bestfit grid-2">
+        <div class="card"><h3 style="margin-top:0">Truckstop may fit if&hellip;</h3><ul><li>You want the lowest published carrier price on these pages: Basic at $42/month, aimed at new owner-operators.</li><li>You want broker factorability data and free Truckstop TMS on the entry plan.</li><li>You want Book It Now and broker ratings, which start on Advanced at $135/month, or Rate Insights, which is on Pro at $159/month.</li></ul></div>
+        <div class="card"><h3 style="margin-top:0">DAT One may fit if&hellip;</h3><ul><li>You want broker credit data, including average days to pay and credit scores, on the lowest plan, Standard at $59/month.</li><li>You run 1&ndash;3 trucks and want the plan DAT marks most popular: Pro at $169/month, with 7-day average lane rates, TriHaul and DAT Assurance.</li><li>You run a small fleet of 3+ trucks and want Select at $259/month, which adds the Market Conditions tool, or Office at $339/month for contract lane rates.</li></ul></div>
+      </div>
+      <p><strong>Before you subscribe:</strong> confirm the current monthly price, whether taxes or the Truckstop application fee apply, how many users are included, and factoring fees, which are separate from the load board subscription.</p>
+
+      <h2 class="section-title">Primary sources</h2>
+      <ul class="cc-src-list">
+        <li><a href="https://truckstop.com/product/load-board/pricing/" target="_blank" rel="noopener">Truckstop &mdash; Load Board Pricing &amp; Plans (carrier plans)</a> &mdash; verified December 25, 2026</li>
+        <li><a href="https://truckstop.com/product/load-board/carrier/" target="_blank" rel="noopener">Truckstop &mdash; Carrier Load Board</a> &mdash; verified December 25, 2026</li>
+        <li><a href="https://www.dat.com/load-boards" target="_blank" rel="noopener">DAT &mdash; Load Board Plans &amp; Pricing (DAT One carrier plans)</a> &mdash; verified December 25, 2026</li>
+      </ul>
+
+      <h2 class="section-title">Estimate related fleet costs</h2>
+      <div class="cc-cta-row"><a class="btn btn-primary" href="/owner-operator-cost-per-mile-calculator/">Owner-operator cost per mile calculator &rarr;</a> <a class="btn btn-outline" href="/dot-mc-authority-startup-cost-calculator/">DOT &amp; MC authority startup cost calculator &rarr;</a> <a class="btn btn-outline" href="/compare/motive-vs-samsara-vs-truckstop-vs-dat/">Fleet stack matrix &rarr;</a> <a class="btn btn-outline" href="/updates/">Latest updates &rarr;</a></div>
+
+      <h2 class="section-title">Truckstop vs. DAT One FAQs</h2>
+      <div class="faq-list">{faqs.map((f) => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}</div>
+    </section>
+  </div>
+  <div class="container"><CfxFactoringCard slot="cfx-compare-truckstop-dat" /></div>
+  <div class="container"><NextSteps /></div>
+  </main>
+
+  <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 25, 2026 from official Truckstop and DAT pages. Informational only; confirm current terms with each vendor.</p></div>
+</BaseLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-tsd]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-tsd-panel]");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-tsd");
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("btn-primary", on);
+        b.classList.toggle("btn-outline", !on);
+      });
+      panels.forEach((p) => { p.hidden = p.getAttribute("data-tsd-panel") !== key; });
+    });
+  });
+</script>
+<style is:global>
+.tsd-toggle{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px;overflow-wrap:anywhere;word-break:break-word}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:minmax(0,1fr)}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
