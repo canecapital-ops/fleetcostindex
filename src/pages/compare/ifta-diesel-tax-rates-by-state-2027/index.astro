@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import affiliatesData from '../../../../data/affiliates.json';
+import AffiliateCtaCard from '../../../components/AffiliateCtaCard.astro';
+import KitNewsletter from '../../../components/KitNewsletter.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import ca from '../../../../data/states/ca.json';
+import fl from '../../../../data/states/fl.json';
+import ga from '../../../../data/states/ga.json';
+import il from '../../../../data/states/il.json';
+import inSt from '../../../../data/states/in.json';
+import mi from '../../../../data/states/mi.json';
+import mo from '../../../../data/states/mo.json';
+import nc from '../../../../data/states/nc.json';
+import oh from '../../../../data/states/oh.json';
+import pa from '../../../../data/states/pa.json';
+import tn from '../../../../data/states/tn.json';
+import tx from '../../../../data/states/tx.json';
+import wi from '../../../../data/states/wi.json';
+
+const canonicalPath = '/compare/ifta-diesel-tax-rates-by-state-2027/';
+const states = [ca, fl, ga, il, inSt, mi, mo, nc, oh, pa, tn, tx, wi].sort((a: any, b: any) => b.dieselRate - a.dieselRate);
+const samsara = (affiliatesData.vendors as any).samsara;
+const faqs = [
+  { q: 'Which freight corridor state has the highest and lowest IFTA diesel tax rate?', a: 'Across our 13 verified freight corridors (4Q 2026 IFTA Matrix), California is highest at $0.9790/gal while Texas is lowest at $0.2000/gal—a 4.9x per-gallon spread.' },
+  { q: 'What is the Ohio 4Q 2026 IFTA Footnote #28 split-rate alert?', a: 'Ohio enacted a fuel tax rate reduction holiday from October 4, 2026 through January 2, 2027, dropping Special Diesel from $0.4700/gal (Oct 1–3, 2026) to $0.0001/gal for the remainder of 4Q 2026. Carriers running Ohio miles must split mileage and fuel purchases across both sub-periods on their 4Q 2026 IFTA return.' },
+  { q: 'Does buying diesel in a lower-tax state save money under IFTA?', a: 'Pump price minus state fuel tax—not pump price alone—determines true net fuel cost. Because IFTA reconciles fuel tax based on miles driven in each jurisdiction, purchasing fuel in a low-tax state like Texas creates a tax balance due when those gallons are burned in higher-tax states like California or Pennsylvania.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://fleetcostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://fleetcostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "IFTA Diesel Tax Rates by State (2027)", "item": "https://fleetcostindex.com/compare/ifta-diesel-tax-rates-by-state-2027/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "IFTA Diesel Tax Rates by State Comparison (2027 Freight Corridors)", "url": "https://fleetcostindex.com/compare/ifta-diesel-tax-rates-by-state-2027/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="IFTA Diesel Tax Rates by State (2027): Highest to Lowest Freight Corridors | FleetCostIndex"
+  description="Verified IFTA diesel tax rates across 13 major US freight corridors—from California ($0.9790/gal) down to Texas ($0.2000/gal)—plus the Ohio 4Q 2026 Footnote #28 split-rate alert."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>IFTA Diesel Tax Rates by State</span></div>
+      <div class="hero-meta" style="margin-bottom:14px;"><span class="pill pill-amber">Verified Dec 2026</span><span class="pill pill-slate">IFTA, Inc. 4Q 2026 Tax Matrix</span></div>
+      <h1>IFTA Diesel Tax Rates by State Comparison (2027)</h1>
+      <p class="lead">Compare official IFTA diesel tax rates across 13 high-volume US freight corridors—spanning a <strong>4.9&times; spread</strong> from <strong>California ($0.9790/gal)</strong> to <strong>Texas ($0.2000/gal)</strong>—plus the critical <strong>Ohio Footnote #28</strong> split-rate holiday ($0.0001/gal). <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <main>
+  <div class="container">
+    <section class="section">
+      <div class="table-wrap card" style="padding:0;overflow-x:auto">
+        <table>
+          <thead><tr><th>State</th><th>Special Diesel Rate</th><th>Surcharge</th><th>Tax / 1,000 Gal</th><th>IFTA Calculator</th></tr></thead>
+          <tbody>
+            {states.map((s: any) => (
+              <tr>
+                <td><strong>{s.name} ({s.code})</strong></td>
+                <td><strong>${s.dieselRate.toFixed(4)}/gal</strong>{s.code === "OH" ? " (Holiday: $0.0001/gal)" : ""}</td>
+                <td>{s.surchargeRate ? `$${s.surchargeRate.toFixed(4)}/gal` : "$0.0000"}</td>
+                <td>${Math.round((s.dieselRate + (s.surchargeRate || 0)) * 1000).toLocaleString('en-US')}</td>
+                <td><a href={`/${s.slug}-ifta-fuel-tax-calculator/`}>{s.code} IFTA Calculator &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub" style="margin-top:12px;"><strong>Ohio 4Q 2026 Footnote #28 Alert:</strong> {oh.splitRateNote}</p>
+    </section>
+    <section class="section">
+      <AffiliateCtaCard vendor={samsara} subId="compare_ifta_rates_2027" />
+    </section>
+    <section class="section card">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+  </main>
+</BaseLayout>

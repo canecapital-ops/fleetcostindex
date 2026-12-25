@@ -12,6 +12,8 @@ export const GET: APIRoute = () => {
     "/owner-operator-cost-per-mile-calculator/",
     "/trucking-insurance-minimums-calculator/",
     "/compare/motive-vs-samsara-vs-truckstop-vs-dat/",
+    "/compare/2026-vs-2027-ucr-fees-by-fleet-size/",
+    "/compare/ifta-diesel-tax-rates-by-state-2027/",
     "/about/",
     "/disclosure/",
     "/privacy/",

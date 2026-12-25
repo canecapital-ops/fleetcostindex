@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ucrData from '../../../../data/federal/ucr-fees.json';
+import affiliatesData from '../../../../data/affiliates.json';
+import AffiliateCtaCard from '../../../components/AffiliateCtaCard.astro';
+import KitNewsletter from '../../../components/KitNewsletter.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+const canonicalPath = '/compare/2026-vs-2027-ucr-fees-by-fleet-size/';
+const b26 = ucrData.years['2026'].brackets;
+const b27 = ucrData.years['2027'].brackets;
+const rows = b26.map((r: any, i: number) => {
+  const next = b27[i];
+  const diff = next.carrierFee - r.carrierFee;
+  const pct = ((diff / r.carrierFee) * 100).toFixed(1);
+  return { code: r.code, label: r.label, fee26: r.carrierFee, fee27: next.carrierFee, diff, pct };
+});
+const samsara = (affiliatesData.vendors as any).samsara;
+const faqs = [
+  { q: 'How much did 2027 UCR fees increase compared to 2026?', a: 'Official 2027 Unified Carrier Registration (UCR) fees increased 19.6% to 21.0% across all 6 brackets: B1 (0–2 vehicles) rose from $46 to $55, B2 (3–5) from $138 to $167, B3 (6–20) from $276 to $333, B4 (21–100) from $963 to $1,163, B5 (101–1,000) from $4,592 to $5,548, and B6 (1,001+) from $44,836 to $54,165.' },
+  { q: 'What is the 2027 UCR fee for freight brokers and leasing companies?', a: 'Brokers and leasing companies that do not operate commercial motor vehicles pay the B1 bracket fee—$55 for 2027 (up from $46 in 2026).' },
+  { q: 'When is 2027 UCR registration due?', a: 'The 2027 UCR registration portal opened October 1, 2026, and annual fees are due before January 1, 2027 to avoid roadside enforcement citations.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://fleetcostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://fleetcostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "2026 vs. 2027 UCR Fees by Fleet Size", "item": "https://fleetcostindex.com/compare/2026-vs-2027-ucr-fees-by-fleet-size/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "2026 vs. 2027 UCR Fees by Fleet Size (All 6 Brackets Compared)", "url": "https://fleetcostindex.com/compare/2026-vs-2027-ucr-fees-by-fleet-size/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="2026 vs. 2027 UCR Fees by Fleet Size: All 6 Brackets (+20% Hike) | FleetCostIndex"
+  description="Official 2026 vs. 2027 Unified Carrier Registration (UCR) fee brackets for motor carriers and brokers—exact dollar and percentage increases across B1 to B6."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>2026 vs. 2027 UCR Fees</span></div>
+      <div class="hero-meta" style="margin-bottom:14px;"><span class="pill pill-amber">Verified Dec 2026</span><span class="pill pill-slate">Official UCR Plan Schedule</span></div>
+      <h1>2026 vs. 2027 UCR Fees by Fleet Size (All 6 Brackets)</h1>
+      <p class="lead">Every interstate motor carrier, private carrier, broker, and leasing company faces a <strong>19.6% to 21.0% UCR fee increase</strong> for 2027—from <strong>$46 &rarr; $55</strong> (0–2 trucks) up to <strong>$44,836 &rarr; $54,165</strong> (1,001+ trucks). <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <main>
+  <div class="container">
+    <section class="section">
+      <div class="table-wrap card" style="padding:0;overflow-x:auto">
+        <table>
+          <thead><tr><th>Bracket</th><th>Fleet Size (Power Units)</th><th>2026 UCR Fee</th><th>2027 UCR Fee</th><th>Dollar Hike</th><th>% Change</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td><strong>{r.code}</strong></td>
+                <td>{r.label}</td>
+                <td>${r.fee26.toLocaleString('en-US')}</td>
+                <td><strong>${r.fee27.toLocaleString('en-US')}</strong></td>
+                <td>+${r.diff.toLocaleString('en-US')}</td>
+                <td>+{r.pct}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub" style="margin-top:12px;">{ucrData.federalRegisterNote} Source: <a href={ucrData.sourceUrl} target="_blank" rel="noopener">{ucrData.sourceName}</a>. <a href="/ucr-fee-calculator/">Calculate your fleet&rsquo;s exact UCR bracket &rarr;</a></p>
+    </section>
+    <section class="section">
+      <AffiliateCtaCard vendor={samsara} subId="compare_ucr_2027" />
+    </section>
+    <section class="section card">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+  </main>
+</BaseLayout>
