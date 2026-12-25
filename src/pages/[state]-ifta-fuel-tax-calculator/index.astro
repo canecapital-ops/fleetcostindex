@@ -6,6 +6,7 @@ import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadAllStates, loadAffiliates, type StateIftaData } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
 import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
+import KitResultCapture from '../../components/KitResultCapture.astro';
 
 export async function getStaticPaths() {
   const states = loadAllStates();
@@ -152,6 +153,7 @@ const faqSchema = {
             <p style="margin:14px 0 0;font-size:0.78rem;color:#94a3b8;">
               Formula: ((Miles &divide; Fleet MPG) &minus; Tax-Paid Gallons) &times; Jurisdiction Rate. Negative result indicates a tax credit applied toward other IFTA jurisdictions.
             </p>
+            <KitResultCapture uid="ifta" />
           </div>
         </div>
       </section>

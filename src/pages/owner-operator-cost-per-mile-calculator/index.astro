@@ -6,6 +6,7 @@ import { loadAffiliates } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
 import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
 import PayTruckFactoringCard from "../../components/PayTruckFactoringCard.astro";
+import KitResultCapture from '../../components/KitResultCapture.astro';
 
 const affiliates = loadAffiliates();
 const canonicalPath = "/owner-operator-cost-per-mile-calculator/";
@@ -165,6 +166,7 @@ const jsonLd = [
                 <span id="out-be-rev">$18,803.00</span>
               </div>
             </div>
+            <KitResultCapture uid="cpm" />
           </div>
         </div>
       </section>

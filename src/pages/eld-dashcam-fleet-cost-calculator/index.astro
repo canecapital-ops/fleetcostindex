@@ -5,6 +5,7 @@ import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadAffiliates } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
 import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
+import KitResultCapture from '../../components/KitResultCapture.astro';
 
 const affiliates = loadAffiliates();
 const canonicalPath = "/eld-dashcam-fleet-cost-calculator/";
@@ -158,6 +159,7 @@ const jsonLd = [
             <div class="cb-head"><span>Total term cost: side by side</span></div>
             <div class="cb-rows"></div>
             <div class="cb-note">Bars compare the Vendor A and Vendor B total term costs calculated above.</div>
+            <KitResultCapture uid="eld" />
           </div>
           </div>
         </div>

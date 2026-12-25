@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     "/disclosure/",
     "/privacy/",
     "/terms/",
-    "/data/", "/compare/truckstop-vs-dat/", "/compare/motive-vs-samsara/", "/updates/",
+    "/data/", "/compare/truckstop-vs-dat/", "/compare/motive-vs-samsara/", "/updates/", "/advertise/",
     "/embed/",
   ];
   const statePaths = states.map((s) => `/${s.slug}-ifta-fuel-tax-calculator/`);

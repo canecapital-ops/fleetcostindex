@@ -5,8 +5,10 @@ import { loadAllStates, loadAffiliates, loadUcrFees, loadFmcsaAuthority } from "
 import NextSteps from '../components/NextSteps.astro';
 import CfxFactoringCard from "../components/CfxFactoringCard.astro";
 import PayTruckFactoringCard from "../components/PayTruckFactoringCard.astro";
+import KitNewsletter from '../components/KitNewsletter.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 import TalkingShort from '../components/TalkingShort.astro';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const states = loadAllStates();
 const affiliates = loadAffiliates();
@@ -60,6 +62,8 @@ const appSchema = {
     </div>
   </section>
 
+  <div class="container"><KitNewsletter featured /></div>
+
   <LatestUpdates />
 
   <TalkingShort brand="FleetCostIndex" src="/video/fleetcostindex-talking-short.mp4" poster="/video/fleetcostindex-talking-short-poster.jpg" youtube="https://youtube.com/shorts/qIUJNvrj_kE" heading="See FleetCostIndex in 26 seconds" blurb="A quick look at how FleetCostIndex breaks down DOT/MC authority, UCR, IFTA and fleet compliance costs from official sources. Then use the free calculators below." />
@@ -104,6 +108,7 @@ const appSchema = {
               <div class="result-label" id="q-ifta-status">Estimated Net IFTA Tax</div>
               <div class="result-big owed" id="q-ifta-out" style="font-size:1.6rem;margin:4px 0 8px;">$0.00</div>
               <a id="q-ifta-link" href="/california-ifta-fuel-tax-calculator/" style="color:#fbbf24;font-size:0.82rem;font-weight:700;">Open Full State Calculator &rarr;</a>
+              <KitResultCapture uid="home-1" />
             </div>
           </div>
 
@@ -133,6 +138,7 @@ const appSchema = {
               <div class="result-label" id="q-ucr-bracket">Bracket B2 (3–5 vehicles)</div>
               <div class="result-big owed" id="q-ucr-out" style="font-size:1.6rem;margin:4px 0 8px;">$167.00</div>
               <a href="/ucr-fee-calculator/" style="color:#fbbf24;font-size:0.82rem;font-weight:700;">Full UCR Bracket Table &rarr;</a>
+              <KitResultCapture uid="home-2" />
             </div>
           </div>
 
@@ -156,6 +162,7 @@ const appSchema = {
               <div class="result-label">Estimated Upfront Cash (incl. $55 UCR)</div>
               <div class="result-big owed" id="q-dot-out" style="font-size:1.6rem;margin:4px 0 8px;">$2,890.00</div>
               <a href="/dot-mc-authority-startup-cost-calculator/" style="color:#fbbf24;font-size:0.82rem;font-weight:700;">Full Authority Cost Breakdown &rarr;</a>
+              <KitResultCapture uid="home-3" />
             </div>
           </div>
         </div>

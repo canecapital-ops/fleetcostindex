@@ -5,6 +5,7 @@ import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadFmcsaAuthority, loadAffiliates } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
 import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
+import KitResultCapture from '../../components/KitResultCapture.astro';
 
 const fmcsa = loadFmcsaAuthority();
 const affiliates = loadAffiliates();
@@ -117,6 +118,7 @@ const jsonLd = [
                 <span id="ins-cfr">49 CFR 387.303</span>
               </div>
             </div>
+            <KitResultCapture uid="ins" />
           </div>
         </div>
       </section>

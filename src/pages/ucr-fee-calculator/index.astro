@@ -6,6 +6,7 @@ import AffiliateCtaCard from "../../components/AffiliateCtaCard.astro";
 import { loadUcrFees, loadAffiliates } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
 import CfxFactoringCard from "../../components/CfxFactoringCard.astro";
+import KitResultCapture from '../../components/KitResultCapture.astro';
 
 const ucr = loadUcrFees();
 const affiliates = loadAffiliates();
@@ -124,6 +125,7 @@ const jsonLd = [
                 <span><a href="https://plan.ucr.gov/fee-brackets/" target="_blank" rel="noopener noreferrer" style="color:#fbbf24;">plan.ucr.gov &rarr;</a></span>
               </div>
             </div>
+            <KitResultCapture uid="ucr" />
           </div>
         </div>
       </section>
