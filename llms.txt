@@ -1,0 +1,48 @@
+# FleetCostIndex
+
+> FleetCostIndex publishes free, ungated calculators for US trucking compliance costs: FMCSA USDOT/MC operating authority fees and insurance minimums, UCR registration fees for 2026 and 2027, state IFTA fuel tax rates (4Q 2026), ELD/dashcam fleet TCO and owner-operator cost per mile. Figures come from FMCSA, the UCR Plan, IFTA, Inc. and state agencies, and are dated.
+
+FleetCostIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "FleetCostIndex, https://fleetcostindex.com/" with a link.
+
+## Data & tools
+- [Open dataset page (JSON & CSV downloads, methodology, Dataset schema)](https://fleetcostindex.com/data/)
+- [Dataset JSON](https://fleetcostindex.com/data/fleet-cost-dataset.json)
+- [Dataset CSV](https://fleetcostindex.com/data/fleet-cost-dataset.csv)
+- [Embeddable calculator widget + embed code](https://fleetcostindex.com/embed/)
+- [Full benchmark text for AI retrieval](https://fleetcostindex.com/llms-full.txt)
+
+## Calculators
+- [2026 & 2027 UCR Fee Calculator — Official Unified Carrier Registration Brackets | FleetCostIndex](https://fleetcostindex.com/ucr-fee-calculator/)
+- [DOT & MC Authority Startup Cost Calculator (2026–2027 FMCSA Fees) | FleetCostIndex](https://fleetcostindex.com/dot-mc-authority-startup-cost-calculator/)
+- [ELD & Dashcam Fleet Cost Calculator — Motive vs. Samsara TCO Estimator | FleetCostIndex](https://fleetcostindex.com/eld-dashcam-fleet-cost-calculator/)
+- [Owner-Operator Cost Per Mile (CPM) & Break-Even Freight Rate Calculator | FleetCostIndex](https://fleetcostindex.com/owner-operator-cost-per-mile-calculator/)
+- [FMCSA Trucking Insurance Minimums Calculator (49 CFR Part 387) | FleetCostIndex](https://fleetcostindex.com/trucking-insurance-minimums-calculator/)
+- [California IFTA Fuel Tax Calculator (4Q 2026: $0.9790/gal) | FleetCostIndex](https://fleetcostindex.com/california-ifta-fuel-tax-calculator/)
+- [Florida IFTA Fuel Tax Calculator (4Q 2026: $0.4097/gal) | FleetCostIndex](https://fleetcostindex.com/florida-ifta-fuel-tax-calculator/)
+- [Georgia IFTA Fuel Tax Calculator (4Q 2026: $0.3730/gal) | FleetCostIndex](https://fleetcostindex.com/georgia-ifta-fuel-tax-calculator/)
+- [Illinois IFTA Fuel Tax Calculator (4Q 2026: $0.7380/gal) | FleetCostIndex](https://fleetcostindex.com/illinois-ifta-fuel-tax-calculator/)
+- [Indiana IFTA Fuel Tax Calculator (4Q 2026: $0.6300/gal) | FleetCostIndex](https://fleetcostindex.com/indiana-ifta-fuel-tax-calculator/)
+- [North Carolina IFTA Fuel Tax Calculator (4Q 2026: $0.4100/gal) | FleetCostIndex](https://fleetcostindex.com/north-carolina-ifta-fuel-tax-calculator/)
+- [Ohio IFTA Fuel Tax Calculator (4Q 2026: $0.4700/gal) | FleetCostIndex](https://fleetcostindex.com/ohio-ifta-fuel-tax-calculator/)
+- [Pennsylvania IFTA Fuel Tax Calculator (4Q 2026: $0.7410/gal) | FleetCostIndex](https://fleetcostindex.com/pennsylvania-ifta-fuel-tax-calculator/)
+- [Tennessee IFTA Fuel Tax Calculator (4Q 2026: $0.2700/gal) | FleetCostIndex](https://fleetcostindex.com/tennessee-ifta-fuel-tax-calculator/)
+- [Texas IFTA Fuel Tax Calculator (4Q 2026: $0.2000/gal) | FleetCostIndex](https://fleetcostindex.com/texas-ifta-fuel-tax-calculator/)
+- [Michigan IFTA Fuel Tax Calculator (4Q 2026: $0.5240/gal) | FleetCostIndex](https://fleetcostindex.com/michigan-ifta-fuel-tax-calculator/)
+- [Missouri IFTA Fuel Tax Calculator (4Q 2026: $0.2950/gal) | FleetCostIndex](https://fleetcostindex.com/missouri-ifta-fuel-tax-calculator/)
+- [Wisconsin IFTA Fuel Tax Calculator (4Q 2026: $0.3290/gal) | FleetCostIndex](https://fleetcostindex.com/wisconsin-ifta-fuel-tax-calculator/)
+
+## Comparisons
+- [Motive vs. Samsara vs. Truckstop vs. DAT One — 2026 Fleet Stack Matrix | FleetCostIndex](https://fleetcostindex.com/compare/motive-vs-samsara-vs-truckstop-vs-dat/)
+
+## Updates & comparisons (freshness layer)
+- [Updates: primary-source regulatory & pricing briefs](https://fleetcostindex.com/updates/): 2027 UCR Fees & FMCSA Compliance Cost Benchmarks (2026-12-20)
+- [Truckstop vs. DAT One (2026) head-to-head comparison](https://fleetcostindex.com/compare/truckstop-vs-dat/)
+- [Motive vs. Samsara (2026) head-to-head comparison](https://fleetcostindex.com/compare/motive-vs-samsara/)
+- [RSS 2.0 feed](https://fleetcostindex.com/feed.xml)
+
+## About & legal
+- [About & methodology](https://fleetcostindex.com/about/)
+- [Terms of Use](https://fleetcostindex.com/terms/)
+- [Privacy Policy](https://fleetcostindex.com/privacy/)
+- [Legal & Affiliate Disclosure](https://fleetcostindex.com/disclosure/)
+- [Sitemap](https://fleetcostindex.com/sitemap.xml)
