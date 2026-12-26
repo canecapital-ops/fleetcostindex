@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { loadAllStates } from "../lib/data";
 
+// /embed/ is intentionally excluded: it is noindex,follow (iframe embed widget), and listing it
+// in sitemap.xml triggers Search Console "Submitted URL marked 'noindex'" errors.
 export const GET: APIRoute = () => {
   const origin = "https://fleetcostindex.com";
   const states = loadAllStates();
@@ -19,7 +21,6 @@ export const GET: APIRoute = () => {
     "/privacy/",
     "/terms/",
     "/data/", "/compare/truckstop-vs-dat/", "/compare/motive-vs-samsara/", "/updates/", "/advertise/",
-    "/embed/",
   ];
   const statePaths = states.map((s) => `/${s.slug}-ifta-fuel-tax-calculator/`);
   const allUrls = [...staticPaths, ...statePaths];
