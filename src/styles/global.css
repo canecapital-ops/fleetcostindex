@@ -149,3 +149,5 @@ th.num, td.num { text-align: right; }
 .site-footer a { color: #cbd5e1; }
 .site-footer a:hover { color: #fbbf24; }
 .footer-bottom { border-top: 1px solid #1e293b; padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
+
+.site-footer h3.footer-heading{color:#fff;margin:0 0 10px;font-size:0.9rem}
